@@ -1096,11 +1096,12 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .itau-capa>img{width:44%;height:80%;object-fit:contain}
 .itau-hero{padding:var(--r-perto) 0;background:var(--soft)}
 .itau-galeria{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);row-gap:var(--r-bloco);align-items:start}
-.itau-peca{grid-column:span 6;min-width:0;margin:0}
+.itau-peca{grid-column:span 4;min-width:0;width:100%;max-width:680px;justify-self:center;margin:0}
+.itau-galeria--dois>.itau-peca:first-child{grid-column:3 / span 4}
 .itau-peca>a{display:block}
 .itau-peca img{display:block;width:100%;height:auto;border-radius:var(--raio)}
 .itau-hero img{display:block;width:min(56%,calc(2 * var(--r-secao)));height:auto;margin-inline:auto}
-.itau-peca figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:var(--r-junto);margin-top:var(--r-junto);font-size:var(--n7);line-height:1.5;color:var(--muted)}
+.itau-peca figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--r-junto);margin-top:var(--r-junto);font-size:var(--n7);line-height:1.5;color:var(--muted)}
 .itau-peca figcaption a{text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .itau-contexto .itau-texto{margin-top:var(--r-perto)}
 .itau-texto p{margin-top:var(--r-junto);font-size:var(--n6);line-height:1.5}
@@ -1109,9 +1110,11 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .itau-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-bottom:var(--r-perto)}
 .itau-intro h2{grid-column:1 / span 5}
 .itau-intro>p{grid-column:7 / -1;line-height:1.5}
+@media(max-width:1023px){
+ .itau-peca,.itau-galeria--dois>.itau-peca:first-child{grid-column:span 6}
+}
 @media(max-width:767px){
- .itau-peca{grid-column:1 / -1}
+ .itau-peca,.itau-galeria--dois>.itau-peca:first-child{grid-column:1 / -1}
  .itau-intro{grid-template-columns:minmax(0,1fr);row-gap:var(--r-junto)}
  .itau-intro h2,.itau-intro>p{grid-column:1}
- .itau-peca figcaption{flex-wrap:wrap}
 }
