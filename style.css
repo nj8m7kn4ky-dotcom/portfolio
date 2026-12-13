@@ -1091,13 +1091,16 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
   .fim-links{grid-column:auto;grid-template-columns:minmax(0,1fr)}
   .fim-links .rodape-col h2{margin-bottom:calc(8 * var(--px))}
 }
-/* 27 · Itaú Personnalité: peças inteiras, com a grade e a régua existentes. */
+/* 27 · Itaú Personnalité: peças inteiras, com a grade e a régua existentes. Uma medida só para todas as peças (12/12, a
+   escolha do Jean: o tamanho real, lado a lado, "igualmente, em constância"): duas por fileira (6 + 6), cada uma até 680 px,
+   a largura real do PNG (o e-mail tem 600 px), nunca maior; a 1440, 628 px (92%), e de ~1560 px para cima, 680 (100%).
+   Todas pelo topo. O Papel entra no miolo no lugar da 7E: colunas 9 a 12, perto (48u) abaixo do topo do anúncio ao lado. */
 .itau-capa{display:flex;align-items:center;justify-content:center;background:var(--soft)}
 .itau-capa>img{width:44%;height:80%;object-fit:contain}
 .itau-hero{padding:var(--r-perto) 0;background:var(--soft)}
 .itau-galeria{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);row-gap:var(--r-bloco);align-items:start}
-.itau-peca{grid-column:span 4;min-width:0;width:100%;max-width:680px;justify-self:center;margin:0}
-.itau-galeria--dois>.itau-peca:first-child{grid-column:3 / span 4}
+.itau-peca{grid-column:span 6;min-width:0;width:100%;max-width:680px;justify-self:center;margin:0}
+.itau-galeria>.itau-contexto{grid-column:9 / -1;display:block;margin:var(--r-perto) 0 0}
 .itau-peca>a{display:block}
 .itau-peca img{display:block;width:100%;height:auto;border-radius:var(--raio)}
 .itau-hero img{display:block;width:min(56%,calc(2 * var(--r-secao)));height:auto;margin-inline:auto}
@@ -1110,11 +1113,9 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .itau-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-bottom:var(--r-perto)}
 .itau-intro h2{grid-column:1 / span 5}
 .itau-intro>p{grid-column:7 / -1;line-height:1.5}
-@media(max-width:1023px){
- .itau-peca,.itau-galeria--dois>.itau-peca:first-child{grid-column:span 6}
-}
 @media(max-width:767px){
- .itau-peca,.itau-galeria--dois>.itau-peca:first-child{grid-column:1 / -1}
+ .itau-peca{grid-column:1 / -1}
+ .itau-galeria>.itau-contexto{grid-column:1 / -1;margin:0}
  .itau-intro{grid-template-columns:minmax(0,1fr);row-gap:var(--r-junto)}
  .itau-intro h2,.itau-intro>p{grid-column:1}
 }
