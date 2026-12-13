@@ -1094,25 +1094,28 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 /* 27 · Itaú Personnalité: peças inteiras, com a grade e a régua existentes. Uma medida só para todas as peças (12/12, a
    escolha do Jean: o tamanho real, lado a lado, "igualmente, em constância"): duas por fileira (6 + 6), cada uma até 680 px,
    a largura real do PNG (o e-mail tem 600 px), nunca maior; a 1440, 628 px (92%), e de ~1560 px para cima, 680 (100%).
-   Todas pelo topo. O Papel entra no miolo no lugar da 7E: colunas 9 a 12, perto (48u) abaixo do topo do anúncio ao lado. */
+   Todas pelo topo e no início da coluna, na linha dos títulos e dos textos (13/12; até ali, centradas, a 1920 ficavam 80 px
+   fora dela). Desde 13/12, nas regras dos outros cases ("os pontos de incongruência"): a capa em 3:2, de borda a
+   borda, como a .painel-heroi e a .case-peca-midia, com a logo na medida do card (44% e 80%, em contain); os três grupos
+   com título e texto na faixa da 7B (título nas colunas 1 a 5, texto nas 7 a 11, as da visão; no tablet, 7 a 12); e o
+   Papel no vazio ao lado do primeiro anúncio, com a largura dos outros cases (4 colunas, a ficha em 2 + 2), a partir da
+   coluna 7, a linha do texto e das peças da direita, perto (48u) abaixo do topo dele; no tablet, 7 a 12. */
 .itau-capa{display:flex;align-items:center;justify-content:center;background:var(--soft)}
 .itau-capa>img{width:44%;height:80%;object-fit:contain}
-.itau-hero{padding:var(--r-perto) 0;background:var(--soft)}
+.m1-heroi>.itau-capa{aspect-ratio:1.5}
 .itau-galeria{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);row-gap:var(--r-bloco);align-items:start}
-.itau-peca{grid-column:span 6;min-width:0;width:100%;max-width:680px;justify-self:center;margin:0}
-.itau-galeria>.itau-contexto{grid-column:9 / -1;display:block;margin:var(--r-perto) 0 0}
+.itau-peca{grid-column:span 6;min-width:0;width:100%;max-width:680px;justify-self:start;margin:0}
+.itau-galeria>.itau-contexto{grid-column:7 / span 4;display:block;margin:var(--r-perto) 0 0}
 .itau-peca>a{display:block}
 .itau-peca img{display:block;width:100%;height:auto;border-radius:var(--raio)}
-.itau-hero img{display:block;width:min(56%,calc(2 * var(--r-secao)));height:auto;margin-inline:auto}
 .itau-peca figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--r-junto);margin-top:var(--r-junto);font-size:var(--n7);line-height:1.5;color:var(--muted)}
 .itau-peca figcaption a{text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
-.itau-contexto .itau-texto{margin-top:var(--r-perto)}
-.itau-texto p{margin-top:var(--r-junto);font-size:var(--n6);line-height:1.5}
-.itau-texto .itau-nota{color:var(--muted)}
+.itau-contexto .itau-nota{margin-top:var(--r-perto);font-size:var(--n6);line-height:1.5;color:var(--muted)}
 .itau-secao{margin-top:var(--r-secao)}
 .itau-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-bottom:var(--r-perto)}
 .itau-intro h2{grid-column:1 / span 5}
-.itau-intro>p{grid-column:7 / -1;line-height:1.5}
+.itau-intro>p{grid-column:7 / span 5;line-height:1.5}
+@media(min-width:768px) and (max-width:1023px){.itau-intro>p,.itau-galeria>.itau-contexto{grid-column:7 / -1}}
 @media(max-width:767px){
  .itau-peca{grid-column:1 / -1}
  .itau-galeria>.itau-contexto{grid-column:1 / -1;margin:0}
