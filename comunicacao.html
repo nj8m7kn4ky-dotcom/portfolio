@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Comunicação. Uma mensagem em três peças: o cabeçalho de e-mail, o post em 4:5 e o story em sequência.">
-<!-- Prévia do link (WhatsApp, LinkedIn): o título e a descrição da própria página. A imagem (og:image) e o endereço (og:url)
-     entram ao publicar, porque pedem o endereço completo do site (processo/contexto/receitas.md › Publicar). -->
+<!-- Prévia do link (WhatsApp, LinkedIn): o título, a descrição e o endereço completo da própria página. A imagem
+     (og:image) entra quando o Jean aprovar uma (processo/contexto/receitas.md › Publicar). -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Jean Andrade">
@@ -16,8 +16,8 @@
 <title>Comunicação — Jean Andrade</title>
 <link rel="preload" href="assets/Newsreader-opsz-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2026-12-13-itau-congruencia">
-<script src="main.js?v=2026-12-13-itau-congruencia" defer></script>
+<link rel="stylesheet" href="style.css?v=2026-12-14-mini">
+<script src="main.js?v=2026-12-14-mini" defer></script>
 </head>
 <body class="calma m1 e-b">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -31,15 +31,14 @@
 </header>
 
 <main id="conteudo">
-  <!-- O projeto na 7B com 7E, a escolha do Jean (style.css › 25; no site desde 25/11), sobre o Modelo 1. O topo da 7B:
-       o nome como título, numa linha só, na margem esquerda (sem segunda linha, nada a desencontrar), e a faixa presa
-       às colunas (a ideia, em cinza, nas colunas 1 a 3; a visão e Vamos conversar nas colunas 7 a 11). Depois, a capa
-       de borda a borda e o miolo da 7E espelhado (a variação B, porque a peça clara é a segunda, que fica maior): o
-       Papel nas colunas 1 a 4 e a peça larga nas colunas 5 a 12; os cartazes desencontrados, o 01 nas colunas 2 a 5 e o
-       02 nas colunas 6 a 11, pela base. Por fim, o Próximo projeto, a lista da home sem o projeto aberto. -->
+  <!-- O projeto (style.css › 24 e 25): o nome como título, numa linha só; a faixa, com a ideia em cinza, a visão e
+       o Vamos conversar; a capa de borda a borda; o miolo espelhado (a peça clara é a segunda): o Papel à esquerda, a
+       peça larga e os cartazes desencontrados, pela base; e o Próximo projeto, a lista da home sem o projeto aberto.
+       Desde 13/12, o sumário embaixo do apoio e as partes numeradas, sem fio (style.css › 28). -->
   <section class="m1-cabeca e-abertura wrap" aria-labelledby="case-titulo">
     <h1 id="case-titulo" class="t-display e-titulo" data-palavras><span class="e-linha">Comunicação</span></h1>
     <p class="t-destaque e-apoio" data-aparecer>Conexões.</p>
+    <nav class="sumario" aria-label="Neste case" data-aparecer><ul><li><a href="#parte-paineis"><span class="sumario-nome">Painéis</span></a></li><li><a href="#papel-titulo"><span class="sumario-nome">Papel</span></a></li><li><a href="#proximo-titulo"><span class="sumario-nome">Próximo projeto</span></a></li></ul></nav>
     <div class="m1-intro e-visao">
       <p data-subir>Uma mensagem em três peças: o cabeçalho de e-mail, o post em 4:5 e o story em sequência. O fio passa pelas três; “Conexões.” abre a página e volta no e-mail e no post.</p>
       <div class="m1-cta" data-aparecer><a class="cta" href="contato.html"><span class="cta-rotulo">Vamos conversar</span><span class="cta-seta" aria-hidden="true"><svg class="arrow-icon arrow-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 18L18 6"/><path d="M8 6h10v10"/></svg></span></a></div>
@@ -53,7 +52,16 @@
     </div>
   </figure>
 
-  <section class="e-miolo wrap" aria-label="Painéis do estudo">
+  <div class="case-corpo wrap">
+    <aside class="case-coluna" aria-label="O case">
+      <p class="case-nome" aria-hidden="true">Comunicação</p>
+      <p class="case-frase" aria-hidden="true">Conexões.</p>
+      <p class="t-rotulo case-meta" aria-hidden="true"><span>Social media</span><i></i><span>E-mail</span></p>
+      <nav class="sumario case-indice" aria-label="Partes do case"><ul><li><a href="#parte-paineis"><span class="sumario-nome">Painéis</span></a></li><li><a href="#papel-titulo"><span class="sumario-nome">Papel</span></a></li><li><a href="#proximo-titulo"><span class="sumario-nome">Próximo projeto</span></a></li></ul></nav>
+    </aside>
+    <div class="case-conteudo">
+  <section class="e-miolo" aria-label="Painéis do estudo">
+    <p id="parte-paineis" class="t-rotulo parte" data-aparecer>01 Painéis</p>
     <div class="e-serie" data-subir>
       <div class="painel painel-largo" style="background:var(--soft)" aria-hidden="true">
         <svg viewBox="0 0 800 400"><path d="M0 300C200 280 340 200 520 200H800" class="fio-roxo"/><path d="M800 100H620A100 100 0 0 0 620 300H800" class="fio-roxo"/><circle cx="600" cy="200" r="46" class="lilas"/></svg>
@@ -62,7 +70,7 @@
       </div>
     </div>
     <section class="m1-papel e-papel" aria-labelledby="papel-titulo">
-      <h2 id="papel-titulo" data-aparecer>Papel</h2>
+      <h2 id="papel-titulo" class="t-rotulo parte" data-aparecer>02 Papel</h2>
       <div class="ficha" data-subir><div><h3>Disciplina</h3><ul><li>Social media</li><li>E-mail</li></ul></div><div><h3>Formato</h3><ul><li>Estudo conceitual</li><li>Cabeçalho de e-mail, post 4:5 e story</li></ul></div></div>
     </section>
     <div class="e-colagem">
@@ -83,29 +91,40 @@
     </div>
   </section>
 
-  <section class="m1-proximo mlista" aria-labelledby="proximo-titulo">
-<h2 id="proximo-titulo" class="calma-rotulo">Próximo projeto</h2>
-<div class="m1-fileira">
-<div class="mitem slot-par"><a class="work-card" href="automacao-emails.html" data-subir><div class="work-recorte"><div class="work-media" aria-hidden="true"><span class="capa-textual capa-auto"><span class="t-nome">Automação<br>de E-mails</span></span></div></div><div class="work-caption"><h3 class="t-nome">Automação de <span class="sem-quebra">E-mails</span></h3><p class="work-frase">Mais futuro para mais pessoas.</p><p class="calma-tags"><span>#CRM</span><span>#Automação</span></p></div></a></div>
-<div class="mitem slot-par"><a class="work-card" href="sistemas-visuais.html" data-subir><div class="work-recorte"><div class="work-media arte arte-ux" aria-hidden="true"><span class="t-rotulo">Sistema visual</span><span class="arte-janela"><span class="arte-frase">Forma &amp;<br><i>função.</i></span><span class="arte-linhas"><span></span><span></span><span></span></span></span><span class="t-rotulo">Grade, tipografia e cor.</span></div></div><div class="work-caption"><h3 class="t-nome">Sistemas visuais</h3><p class="work-frase">Forma &amp; função.</p><p class="calma-tags"><span>#Brand</span><span>#Identidade visual</span></p></div></a></div>
-</div>
-<div class="m1-fileira">
-<div class="mitem slot-par"><a class="work-card" href="direcao-de-arte.html" data-subir><div class="work-recorte"><div class="work-media arte arte-id" aria-hidden="true"><span class="t-rotulo"><span class="sem-quebra">Direção de arte</span></span><span class="arte-frase">Ideias<br>com<br><i>forma.</i></span><span class="t-rotulo">Série de dois cartazes</span></div></div><div class="work-caption"><h3 class="t-nome">Direção de arte</h3><p class="work-frase">Ideias com forma.</p><p class="calma-tags"><span>#Tipografia</span><span>#Cartaz</span></p></div></a></div>
-<div class="mitem slot-par"><a class="work-card" href="xpe-captacao.html" data-subir><div class="work-recorte"><div class="work-media" aria-hidden="true"><span class="capa-textual capa-xpe"><span class="t-nome">XPe —<br>Captação Pós</span></span></div></div><div class="work-caption"><h3 class="t-nome">XPe — Captação Pós</h3><p class="work-frase">Aprender para transformar.</p><p class="calma-tags"><span>#Campanha</span><span>#Social media</span></p></div></a></div>
-</div>
-<div class="m1-fileira">
-<div class="mitem slot-par"><a class="work-card" href="itau-personnalite.html" data-subir><div class="work-recorte"><div class="work-media itau-capa"><img src="assets/itau-personnalite-logo.png" width="1080" height="1080" alt="" loading="lazy" decoding="async"></div></div><div class="work-caption"><h3 class="t-nome">Itaú Personnalité</h3><p class="work-frase">Estudo autoral de e-mails.</p><p class="calma-tags"><span>#Direção de arte</span><span>#E-mail</span></p></div></a></div>
-</div>
-</section>
+  
+    </div>
+  </div>
 
-  <!-- Frase final (a versão A do estudo chamada, de 25/11, levada ao site em 28/11): no branco da página, como o fim da Instrument; a frase na margem e o CTA 24u abaixo (style.css › 26) -->
+  <section class="m1-proximo" aria-labelledby="proximo-titulo">
+    <h2 id="proximo-titulo" class="t-rotulo parte">Próximo projeto</h2>
+    <div class="m1-lista mlista">
+      <div class="m1-fileira">
+        <div class="mitem slot-par"><a class="work-card" href="automacao-emails.html" data-subir><div class="work-recorte"><div class="work-media" aria-hidden="true"><span class="capa-textual capa-auto"><span class="t-nome">Automação<br>de E-mails</span></span></div></div><div class="work-caption"><h3 class="t-nome">Automação de <span class="sem-quebra">E-mails</span></h3><p class="work-frase">Mais futuro para mais pessoas.</p><p class="calma-tags"><span>#CRM</span><span>#Automação</span></p></div></a></div>
+        <div class="mitem slot-par"><a class="work-card" href="sistemas-visuais.html" data-subir><div class="work-recorte"><div class="work-media arte arte-ux" aria-hidden="true"><span class="t-rotulo">Sistema visual</span><span class="arte-janela"><span class="arte-frase">Forma &amp;<br><i>função.</i></span><span class="arte-linhas"><span></span><span></span><span></span></span></span><span class="t-rotulo">Grade, tipografia e cor.</span></div></div><div class="work-caption"><h3 class="t-nome">Sistemas visuais</h3><p class="work-frase">Forma &amp; função.</p><p class="calma-tags"><span>#Brand</span><span>#Identidade visual</span></p></div></a></div>
+      </div>
+      <div class="m1-fileira">
+        <div class="mitem slot-par"><a class="work-card" href="direcao-de-arte.html" data-subir><div class="work-recorte"><div class="work-media arte arte-id" aria-hidden="true"><span class="t-rotulo"><span class="sem-quebra">Direção de arte</span></span><span class="arte-frase">Ideias<br>com<br><i>forma.</i></span><span class="t-rotulo">Série de dois cartazes</span></div></div><div class="work-caption"><h3 class="t-nome">Direção de arte</h3><p class="work-frase">Ideias com forma.</p><p class="calma-tags"><span>#Tipografia</span><span>#Cartaz</span></p></div></a></div>
+        <div class="mitem slot-par"><a class="work-card" href="xpe-captacao.html" data-subir><div class="work-recorte"><div class="work-media" aria-hidden="true"><span class="capa-textual capa-xpe"><span class="t-nome">XPe —<br>Captação Pós</span></span></div></div><div class="work-caption"><h3 class="t-nome">XPe — Captação Pós</h3><p class="work-frase">Aprender para transformar.</p><p class="calma-tags"><span>#Campanha</span><span>#Social media</span></p></div></a></div>
+      </div>
+      <div class="m1-fileira">
+        <div class="mitem slot-par"><a class="work-card" href="itau-personnalite.html" data-subir><div class="work-recorte"><div class="work-media itau-capa"><img src="assets/itau-personnalite-logo.png" width="1080" height="1080" alt="" loading="lazy" decoding="async"></div></div><div class="work-caption"><h3 class="t-nome">Itaú Personnalité</h3><p class="work-frase">Estudo autoral de e-mails.</p><p class="calma-tags"><span>#Direção de arte</span><span>#E-mail</span></p></div></a></div>
+        <div class="mitem slot-par"><a class="work-card" href="mini-aceman.html" data-subir><div class="work-recorte"><div class="work-media mini-telas" aria-hidden="true"><img src="assets/mini-abertura-desktop-nova.png" width="1440" height="620" alt="" loading="lazy" decoding="async"><img src="assets/mini-abertura-mobile-nova.png" width="390" height="701" alt="" loading="lazy" decoding="async"></div></div><div class="work-caption"><h3 class="t-nome">MINI Aceman</h3><p class="work-frase">Depois do test-drive.</p><p class="calma-tags"><span>#CRM</span><span>#Landing page</span></p></div></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frase final (style.css › 26): no branco da página, a frase na margem e o Vamos conversar 32u abaixo -->
   <section class="fim wrap" aria-labelledby="fim-titulo">
     <h2 id="fim-titulo" class="fim-frase t-titulo-2" data-palavras>O que podemos criar <em>juntos?</em></h2>
     <div class="fim-cta" data-aparecer><a class="cta" href="contato.html"><span class="cta-rotulo">Vamos conversar</span><span class="cta-seta" aria-hidden="true"><svg class="arrow-icon arrow-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 18L18 6"/><path d="M8 6h10v10"/></svg></span></a></div>
   </section>
 </main>
+<div class="case-barra">
+  <nav class="sumario" id="barra-partes" aria-label="Partes do case" hidden><ul><li><a href="#parte-paineis"><span class="sumario-nome">Painéis</span></a></li><li><a href="#papel-titulo"><span class="sumario-nome">Papel</span></a></li><li><a href="#proximo-titulo"><span class="sumario-nome">Próximo projeto</span></a></li></ul></nav>
+  <div class="case-barra-linha"><p class="t-rotulo case-barra-nome">Comunicação</p><button class="case-barra-botao" type="button" aria-expanded="false" aria-controls="barra-partes">Painéis</button></div>
+</div>
 
-<!-- Rodapé (28/11), o da Instrument: a assinatura à esquerda, a coluna Contato na metade da direita e, embaixo, o fio e o ano (style.css › 26) -->
+<!-- Rodapé (style.css › 26): a assinatura à esquerda, a coluna Contato na metade da direita e, embaixo, o fio e o ano -->
 <footer class="rodape fim-rodape">
   <div class="wrap">
     <div class="fim-topo">

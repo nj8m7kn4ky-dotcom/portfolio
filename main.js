@@ -34,15 +34,12 @@ if (cabecalho && !reduzMovimento) {
   cabecalho.addEventListener('focusin', () => cabecalho.classList.remove('escondido'));
 }
 
-// Cabeçalho: a conta, como o ábaco dos botões do cabeçalho da Instrument (05/12, a pedido do Jean; medido no código
-// público de instrument.com, o useAbacus). Em cada grupo de botões, uma forma cheia na tinta (desde a versão idêntica, ainda
-// em 05/12; antes, no preto do CTA), 1 px maior que a forma do botão de cada lado, como lá. A barra é a mesma em todas
-// as páginas, como na home (06/12, a pedido do Jean: "a barra precisa se comportar como na home, não tem meio termo"):
-// a conta não fica parada em botão nenhum (lá, e aqui até 06/12, ela ficava no da página atual). Com o mouse,
-// ou com o foco do teclado, ela desliza até o botão (0,3 s, easeOutQuad) ou, se estava escondida, surge no lugar (0,3 s,
-// linear); a do outro grupo some no mesmo tempo. Ao sair, 50 ms depois, ela some. Com reduced-motion, sem deslizar
-// (style.css). Só entra onde o cabeçalho já tem as formas: uma página com o cabeçalho antigo, em texto, fica sem a
-// conta, e sem erro. O aria-current dos links segue no HTML, para o leitor de tela dizer a página atual.
+// Cabeçalho: a conta. Em cada grupo de botões, uma forma cheia na tinta, 1 px maior que a forma do botão de cada lado.
+// Ela é a mesma em todas as páginas e não fica parada em botão nenhum: com o mouse, ou com o foco do teclado, desliza
+// até o botão (0,3 s, easeOutQuad) ou, se estava escondida, surge no lugar (0,3 s, linear); a do outro grupo some no
+// mesmo tempo. Ao sair, 50 ms depois, ela some. Com reduced-motion, sem deslizar (style.css). Só entra onde o cabeçalho
+// tem as formas (.nav-forma); sem elas, a página fica sem a conta, e sem erro. O aria-current dos links segue no HTML,
+// para o leitor de tela dizer a página atual.
 if (cabecalho && cabecalho.querySelector('.nav-forma')) {
   const comMouse = matchMedia('(hover: hover)');
   const grupos = [...cabecalho.querySelectorAll('.nav')].map(nav => {
@@ -92,181 +89,11 @@ if (cabecalho && cabecalho.querySelector('.nav-forma')) {
   if (document.fonts) document.fonts.ready.then(repoe);
 }
 
-// Atuação: acordeão nativo (teclado e leitor de tela), um item aberto por vez.
-// Abre e fecha em 0,3 s; com reduced-motion, sem animação.
-const frentes = document.querySelectorAll('.capabilities details');
-if (reduzMovimento) {
-  frentes.forEach(item => item.addEventListener('toggle', () => {
-    if (item.open) frentes.forEach(outro => { if (outro !== item) outro.open = false; });
-  }));
-} else {
-  const fechada = item => {
-    const cs = getComputedStyle(item);
-    return item.querySelector('summary').offsetHeight + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
-  };
-  const animar = (item, abrir) => {
-    const inicio = item.offsetHeight;
-    item.style.overflow = 'hidden';   // durante a animação, o texto não vaza
-    if (abrir) item.open = true;
-    item.classList.toggle('fechando', !abrir);   // o "+" volta junto com o fechamento
-    const fim = abrir ? item.offsetHeight : fechada(item);
-    item.dataset.animando = '';
-    item.animate({ height: [`${inicio}px`, `${fim}px`] }, { duration: 300, easing: 'ease-out' }).onfinish = () => {
-      if (!abrir) item.open = false;
-      item.classList.remove('fechando');
-      item.style.overflow = '';
-      delete item.dataset.animando;
-    };
-  };
-  frentes.forEach(item => item.querySelector('summary').addEventListener('click', event => {
-    event.preventDefault();
-    if ('animando' in item.dataset) return;
-    const abrir = !item.open;
-    if (abrir) frentes.forEach(outro => { if (outro !== item && outro.open && !('animando' in outro.dataset)) animar(outro, false); });
-    animar(item, abrir);
-  }));
-}
-
-// Carrossel: o conjunto é repetido antes e depois para dar a volta. Anda sozinho, contínuo (75u por segundo;
-// para com o mouse em cima), e também pelas pílulas ← → ou arrastando. Era a exceção ao princípio 9
-// (processo/contexto/decisoes.md); com reduced-motion, fica parado. Saiu da home em 11/11: sem .carrossel
-// na página, este trecho não roda.
-const carrossel = document.querySelector('.carrossel');
-if (carrossel) {
-  const faixa = carrossel.querySelector('.carrossel-faixa');
-  const originais = [...faixa.children];
-  const clonar = () => originais.map(card => {
-    const copia = card.cloneNode(true);
-    copia.setAttribute('aria-hidden', 'true');
-    if (copia.matches('a')) copia.setAttribute('tabindex', '-1');
-    return copia;
-  });
-  faixa.prepend(...clonar());
-  faixa.append(...clonar());
-
-  // Medidas lidas da própria faixa (com fração de pixel, para não acumular desvio a cada passo).
-  // A margem da página já está no padding da faixa (style.css): com deslocamento 0 o primeiro card fica na borda comum.
-  const esquerda = indice => faixa.children[indice].getBoundingClientRect().left;
-  const passo = () => esquerda(1) - esquerda(0);
-  const conjunto = () => esquerda(originais.length) - esquerda(0);
-  const inicio = () => -conjunto();
-
-  let posicao = inicio(), animandoAte = 0;
-  const aplicar = animar => {
-    faixa.classList.toggle('animando', animar);
-    faixa.style.transform = `translate3d(${posicao}px,0,0)`;
-    // Até quando a seta (ou o foco) anima: o movimento contínuo espera esse prazo, sem depender do transitionend.
-    if (animar) animandoAte = performance.now() + parseFloat(getComputedStyle(faixa).transitionDuration) * 1000;
-  };
-  // Mantém a posição perto do conjunto do meio; as cópias são idênticas, então o salto não aparece.
-  const normalizar = () => {
-    const c = conjunto(), base = inicio();
-    const salto = posicao < base - 0.75 * c ? c : posicao > base + 0.5 * c ? -c : 0;
-    if (salto) { posicao += salto; aplicar(false); void faixa.offsetWidth; }
-    return salto;
-  };
-  aplicar(false);
-  faixa.addEventListener('transitionend', event => { if (event.target === faixa) normalizar(); });
-
-  // Leitor de tela: a cada passo pelas pílulas, o aviso (invisível) diz a peça que ficou na margem.
-  const aviso = carrossel.querySelector('[data-posicao]');
-  const anunciar = () => {
-    if (!aviso) return;
-    const total = originais.length, indice = (Math.round(-posicao / passo()) % total + total) % total;
-    aviso.textContent = `Peça ${indice + 1} de ${total}: ${originais[indice].querySelector('.t-nome').textContent}`;
-  };
-  // A faixa pode estar entre dois cards (ela anda sozinha): a seta leva ao card inteiro seguinte ou anterior.
-  const mover = direcao => {
-    posicao = new DOMMatrixReadOnly(getComputedStyle(faixa).transform).m41;   // para onde a animação estiver
-    aplicar(false); normalizar();
-    const p = passo(), base = inicio(), atual = (base - posicao) / p;
-    posicao = base - (direcao > 0 ? Math.floor(atual + 0.01) + 1 : Math.ceil(atual - 0.01) - 1) * p;
-    aplicar(!reduzMovimento);
-    if (reduzMovimento) normalizar();
-    anunciar();
-  };
-  carrossel.querySelectorAll('[data-dir]').forEach(botao => botao.addEventListener('click', () => mover(Number(botao.dataset.dir))));
-
-  // Arrastar: segue o dedo ou o mouse e, ao soltar, continua andando de onde parou
-  // (com reduced-motion, encaixa no card mais próximo). Um arrasto de mais de 6 px não abre o link do card.
-  let inicioX = 0, inicioPos = 0, arrastando = false, moveu = false;
-  faixa.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    arrastando = true; moveu = false; inicioX = event.clientX;
-    posicao = new DOMMatrixReadOnly(getComputedStyle(faixa).transform).m41;   // para onde a animação estiver
-    aplicar(false); inicioPos = posicao;
-    faixa.classList.add('arrastando');
-  });
-  addEventListener('pointermove', event => {
-    if (!arrastando) return;
-    const delta = event.clientX - inicioX;
-    if (Math.abs(delta) > 6) moveu = true;
-    posicao = inicioPos + delta;
-    inicioPos += normalizar();
-    aplicar(false);
-  });
-  const soltar = () => {
-    if (!arrastando) return;
-    arrastando = false; faixa.classList.remove('arrastando');
-    if (reduzMovimento) {
-      const p = passo(), base = inicio();
-      posicao = Math.round((posicao - base) / p) * p + base;
-      aplicar(false); normalizar();
-    }
-    setTimeout(() => { moveu = false; });   // depois do clique que segue o arrasto
-  };
-  addEventListener('pointerup', soltar);
-  addEventListener('pointercancel', soltar);
-  faixa.addEventListener('click', event => { if (moveu) { event.preventDefault(); event.stopPropagation(); } }, true);
-  faixa.addEventListener('dragstart', event => event.preventDefault());
-
-  // Teclado: o card que recebe o foco vem para a margem.
-  faixa.addEventListener('focusin', event => {
-    const item = event.target.closest('.carrossel-item');
-    if (!item || !item.matches(':focus-visible')) return;
-    posicao = -[...faixa.children].indexOf(item) * passo();
-    aplicar(!reduzMovimento);
-  });
-
-  // Anda sozinho: contínuo para a esquerda, medido pelo tempo (igual em telas de 60 ou 120 quadros por segundo).
-  // 75u por segundo, a velocidade da Instrument em 1440. Para com o mouse em cima, durante o arrasto,
-  // enquanto uma seta anima e fora da tela. As medidas ficam guardadas: nada é medido a cada quadro.
-  let tamanhoConjunto = 0, velocidade = 0;
-  const medir = () => { tamanhoConjunto = conjunto(); velocidade = 75 * originais[0].getBoundingClientRect().width / 306; };
-  medir();
-  if (!reduzMovimento) {
-    let mouseEmCima = false, naTela = true, anterior = 0;
-    carrossel.addEventListener('mouseenter', () => { mouseEmCima = true; });
-    carrossel.addEventListener('mouseleave', () => { mouseEmCima = false; });
-    new IntersectionObserver(([entrada]) => { naTela = entrada.isIntersecting; }).observe(carrossel);
-    const andar = agora => {
-      const dt = anterior ? Math.min(agora - anterior, 100) / 1000 : 0;
-      anterior = agora;
-      if (naTela && !mouseEmCima && !arrastando && agora >= animandoAte) {
-        posicao -= velocidade * dt;
-        if (posicao < -1.75 * tamanhoConjunto) posicao += tamanhoConjunto;   // a mesma volta de normalizar()
-        aplicar(false);
-      }
-      requestAnimationFrame(andar);
-    };
-    requestAnimationFrame(andar);
-  }
-
-  // Mudou a largura da tela: volta ao começo com as medidas novas.
-  let largura = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === largura) return;
-    largura = innerWidth; posicao = inicio(); aplicar(false); medir();
-  });
-}
-
-// Botão "Ver case" que segue o cursor nos cases, centrado nele: o comportamento de antes de 06/12, de volta a pedido do
-// Jean ("como era anteriormente", "como estava otimizado antes"), com a forma do botão da Instrument (style.css, seção 13).
-// Só com mouse. Enquanto ela está na tela, a seta do mouse some e a pílula fica no lugar dela (07/12, a pedido do Jean:
-// as duas juntas, a seta caía em cima do "Ver case"); fora do case, o cursor de sempre volta.
+// Pílula "Ver case" que segue o cursor sobre os cases, centrada nele (a forma, em style.css, seção 13). Só com mouse.
+// Enquanto ela está na tela, a seta do mouse some e a pílula fica no lugar dela; fora do case, o cursor de sempre volta.
 // É a exceção ao "sem cursor decorativo" (processo/contexto/decisoes.md).
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const casos = 'a.carrossel-item, a.work-card, a.projeto';
+  const casos = 'a.work-card';
   const pilula = document.createElement('span');
   pilula.className = 'pilula-cursor t-rotulo';
   pilula.setAttribute('aria-hidden', 'true');
@@ -308,9 +135,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pageshow', esconder);
 }
 
-// Movimento de entrada (medido na Instrument; identidade: só na entrada, uma vez, curto).
-// Palavras dos títulos sobem uma a uma; rótulos aparecem; cards sobem ao rolar. Dispara uma vez, quando o topo
-// do bloco passa de 85% da altura da tela (margem de −15% embaixo, como na Instrument).
+// Movimento de entrada: só na entrada, uma vez, curto. Palavras dos títulos sobem uma a uma; rótulos aparecem; cards
+// sobem ao rolar. Dispara uma vez, quando o topo do bloco passa de 85% da altura da tela (margem de −15% embaixo).
 if (!reduzMovimento && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('anima');
   // Separa as palavras sem desfazer itálicos e quebras de linha.
@@ -348,6 +174,55 @@ if (!reduzMovimento && 'IntersectionObserver' in window) {
   addEventListener('scroll', conferir, { passive: true });
   addEventListener('load', conferir);
   setTimeout(conferir, 1200);
+}
+
+// A coluna do case, que flutua (style.css, seção 29; a Koto, escolhida em 14/12). Só com a rolagem de quem lê:
+// 1) a parte em leitura: entre as que têm o rótulo acima da linha de 40% da altura da tela, a última cujo bloco (o
+//    elemento do rótulo) cruza essa linha; se nenhum cruza (o vão entre os blocos), a do bloco que terminou por último
+//    (antes da primeira, a primeira). Assim, onde o Papel fica ao lado de outra parte (os Painéis, os Anúncios), cada
+//    uma acende enquanto está na linha, e o vão depois do bloco fica com a parte que acabou de ser lida. Fica na
+//    tinta, com o ponto (nas três listas) e no botão da barra;
+// 2) abaixo de 1024, a barra sobe do pé da tela quando o sumário da cabeça sai da tela e desce se ele voltar; o botão
+//    abre e fecha a lista das partes, e escolher uma parte fecha a lista.
+const indices = [...document.querySelectorAll('.case-indice, .case-barra .sumario')];
+if (indices.length) {
+  const links = [...indices[0].querySelectorAll('a')];
+  const alvos = links.map(link => document.querySelector(link.getAttribute('href')));
+  const barra = document.querySelector('.case-barra');
+  const botao = barra && barra.querySelector('.case-barra-botao');
+  const lista = barra && barra.querySelector('.sumario');
+  const cabeca = document.querySelector('.e-abertura .sumario');
+  let atual = -1;
+  const marcar = () => {
+    const linha = innerHeight * 0.4;
+    let i = 0, dentro = -1, fim = -Infinity;
+    alvos.forEach((alvo, n) => {
+      if (!alvo || alvo.getBoundingClientRect().top >= linha) return;
+      const pe = alvo.parentElement.getBoundingClientRect().bottom;
+      if (pe > linha) dentro = n;
+      if (pe >= fim) { fim = pe; i = n; }
+    });
+    if (dentro >= 0) i = dentro;
+    if (i !== atual) {
+      indices.forEach(indice => indice.querySelectorAll('a').forEach((link, n) => {
+        if (n === i) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+      }));
+      if (botao) botao.textContent = links[i].textContent.replace(/\s+/g, ' ').trim();
+      atual = i;
+    }
+    if (barra && cabeca) barra.classList.toggle('visivel', cabeca.getBoundingClientRect().bottom < 0);
+  };
+  if (botao && lista) {
+    botao.addEventListener('click', () => {
+      const abrir = botao.getAttribute('aria-expanded') !== 'true';
+      botao.setAttribute('aria-expanded', String(abrir));
+      lista.hidden = !abrir;
+    });
+    lista.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { botao.setAttribute('aria-expanded', 'false'); lista.hidden = true; }));
+  }
+  addEventListener('scroll', marcar, { passive: true });
+  addEventListener('resize', marcar);
+  marcar();
 }
 
 const ano = document.querySelector('[data-ano]');

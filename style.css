@@ -1,15 +1,12 @@
-/* Portfólio Jean Andrade · style.css
-   Estrutura e comportamento: instrument.com/services/marketing. Aparência: a identidade (processo/contexto/sistema.md
-   e o Nunca do AGENTS.md); quando as duas conflitam, vence a identidade. Acima das duas, os princípios universais
-   (o NOSSO-GOSTO, no Git); a ordem inteira em AGENTS.md › Quem vence.
-   Ordem do arquivo = ordem da rolagem. Medidas em processo/tokens-v3.json e processo/contexto/sistema.md;
-   decisões em processo/contexto/decisoes.md.
+/* style.css · Portfólio Jean Andrade
+   Ordem do arquivo = ordem da página, de cima para baixo. As medidas estão em processo/tokens-v3.json; as regras, em
+   processo/contexto/sistema.md.
 
-   UNIDADE --u: 1 px "de 1440". Do tablet para cima tudo escala com a tela;
-   textos usam max(rem, N·u) para acompanhar também o zoom do navegador.
-   ESCALA (princípio 2): 7 níveis com razão 1,44 — 12 · 17 · 25 · 36 · 52 · 75 · 108.
-   Fora dela, o n0 (156, o passo seguinte), só no título dos projetos, do tablet para cima (a 7B, 25/11).
-   ESPAÇOS (princípio 7): múltiplos de 8. */
+   UNIDADE --u: 1 px de uma tela de 1440. Do tablet para cima, tudo escala com a tela; os textos usam max(rem, N·u)
+   para acompanhar também o zoom do navegador.
+   ESCALA: 7 níveis com razão 1,44 — 12 · 17 · 25 · 36 · 52 · 75 · 108. Fora dela, o n0 (156, o passo seguinte), só no
+   título dos projetos, do tablet para cima.
+   ESPAÇOS: entre os blocos, os seis da régua (seção 1); dentro deles, múltiplos de 4. */
 
 /* ===== 0 · Fontes (Newsreader com itálico real e tamanho ótico; Inter Tight) ===== */
 @font-face{font-family:Newsreader;src:url('assets/Newsreader-opsz-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
@@ -18,36 +15,36 @@
 
 /* ===== 1 · Medidas ===== */
 :root{
-  --escala-ui:.9184; /* 1.12 × .82: 82% da versão 6ba6ced */
-  --escala-cta:1.08;   /* 1.16 até 12/11; o Jean pediu os CTAs um pouquinho menores */
-  --escala-raio:.8;   /* os cantos 20% menores no site todo (12/11); desde 23/11, cards, capas, artes, painéis, campos e encaixes têm o canto do CTA (--raio = --botao-raio), a pedido do Jean */
+  --escala-ui:.9184; /* o fator de todo o site (1,12 × 0,82) */
+  --escala-cta:1.08;   /* o CTA um pouco maior que o resto */
+  --escala-raio:.8;   /* os cantos 20% menores: os 4 px de --raio e --botao-raio viram 3,2 */
   --px:calc(1px * var(--escala-ui));
   --u:calc(1 * var(--px));
   --titulo-incremento:calc(4 * var(--px));
-  --entrelinha-titulo:1.2;   /* a regra dos títulos grandes: a frase da abertura e os h1 dos projetos. 1.2 desde 07/12, a pedido do Jean ("aumentar levemente a distância das duas frases", "Sim, nos projetos"; 1.12 de 13/11 a 07/12, e27b5ba; 1.08 antes) */
+  --entrelinha-titulo:1.2;   /* a entrelinha dos títulos grandes: a frase da abertura e os h1 dos projetos */
   /* cores da identidade */
   --paper:#fff;--ink:#1a1816;--muted:#6b6862;--line:#e8e6e2;--soft:#f0efed;
   --botao-escuro:#000;--botao-claro:#fff;--botao-hover:#ddd;   /* os botões: o preto, o branco e o cinza do CTA */
-  --tinta-sombra:color-mix(in srgb,var(--ink) 11.8%,var(--paper));   /* a forma dos botões do cabeçalho (05/12): a tinta a 11,8% sobre o papel, misturada e sólida; na Instrument, o foreground-shade, a mesma tinta por transparência */
+  --tinta-sombra:color-mix(in srgb,var(--ink) 11.8%,var(--paper));   /* a forma dos botões do cabeçalho: a tinta a 11,8% sobre o papel, misturada e sólida, nunca por transparência */
   --inverse:#101110;--inverse-ink:#f4f2ed;--inverse-muted:#aaa9a1;--inverse-link:#c8c7c0;--inverse-line:#333531;
   --serif:Newsreader,Georgia,serif;--sans:InterTight,Arial,sans-serif;
 
   /* escala de 7 níveis (celular) */
-  --n0:var(--n1);  /* 40  o título dos projetos (a 7B, 25/11): no celular, o n1; do tablet para cima, 156u */
-  --n1:2.5rem;     /* 40  display: abertura, título do case */
-  --n2:2.0625rem;  /* 33  título 1: contato, frase do rodapé, próximo projeto */
-  --n3:1.6875rem;  /* 27  título 2: intro da Atuação */
-  --n4:1.375rem;   /* 22  título 3: frase do case */
-  --n5:1.125rem;   /* 18  nome de projeto (serifa), frase do rodapé (sans) */
-  --n6:max(16px,1rem);       /* 16  texto, pílulas, links */
-  --n7:max(12px,.75rem);     /* 12  rótulos, tags, legendas */
+  --n0:var(--n1);  /* 40  o título dos projetos: no celular, o n1; do tablet para cima, 156u */
+  --n1:2.5rem;     /* 40 */
+  --n2:2.0625rem;  /* 33 */
+  --n3:1.6875rem;  /* 27 */
+  --n4:1.375rem;   /* 22 */
+  --n5:1.125rem;   /* 18 */
+  --n6:max(16px,1rem);       /* 16  texto */
+  --n7:max(12px,.75rem);     /* 12  rótulos e tags: o mínimo */
 
   /* grade e espaços (celular) */
   --margem:calc(24 * var(--px));--vao:calc(24 * var(--px));--raio:calc(4 * var(--px) * var(--escala-raio));--topo:calc(56 * var(--px));
-  /* a régua (28/11, a pedido do Jean: "preciso de certa padronagem"): os seis espaços entre os blocos, um por papel, iguais em todas as páginas (sistema.md › Layout › Régua); no celular, os três maiores caem à metade e os outros ficam iguais */
+  /* a régua: os seis espaços entre os blocos, um por papel, iguais em todas as páginas (sistema.md › Layout › Régua); no celular, os três maiores caem à metade e os outros ficam iguais */
   --r-topo:calc(96 * var(--px));--r-secao:calc(72 * var(--px));--r-bloco:calc(48 * var(--px));--r-perto:calc(48 * var(--px));--r-botao:calc(32 * var(--px));--r-junto:calc(24 * var(--px));
 
-  /* botões: o canto e os tempos do CTA, iguais em qualquer tela */
+  /* botões: o canto de 4 (o do Menu do celular) e os tempos do CTA, iguais em qualquer tela */
   --botao-raio:calc(4 * var(--px) * var(--escala-raio));
   --botao-cor:.2s cubic-bezier(.645,.045,.355,1);    /* fundo e cor */
   --botao-mov:.35s cubic-bezier(.645,.045,.355,1);   /* rótulo e seta */
@@ -64,10 +61,10 @@
   --n7:max(.75rem,calc(12 * var(--u)),12px);
   --margem:calc(80 * var(--u));--vao:calc(24 * var(--u));--topo:max(calc(56 * var(--px)),calc(56 * var(--u)));
   --r-topo:calc(192 * var(--u));--r-secao:calc(144 * var(--u));--r-bloco:calc(96 * var(--u));--r-perto:calc(48 * var(--u));--r-botao:calc(32 * var(--u));--r-junto:calc(24 * var(--u));
-}}   /* margem 80u desde 25/11, a escolha do Jean no estudo cantos ("um pouco mais de espaço nos cantos", "faz o 80u"); de 12 a 25/11, 64u; antes, 72u, a do site anterior */
+}}
 @media(min-width:768px) and (max-width:1023px){:root{--u:calc(100vw / 1180 * var(--escala-ui))}}
 @media(max-width:767px){:root{--titulo-incremento:calc(2 * var(--px))}}   /* no celular o incremento segue em 2: com 4, a frase da home quebra em três linhas */
-@media(min-width:2560px){:root{--u:calc(calc(2560 * var(--px)) / 1440);--margem:max(calc(80 * var(--u)),calc((100vw - 2560px) / 2 + 80 * var(--u)))}}   /* a escala cresce com a tela até 2560 px, como na Instrument, e para ali: o conteúdo fica centralizado, com a margem de 80u (25/11; até então, parava em 1600 e, a 1920, deixava 291 px de branco de cada lado) */
+@media(min-width:2560px){:root{--u:calc(calc(2560 * var(--px)) / 1440);--margem:max(calc(80 * var(--u)),calc((100vw - 2560px) / 2 + 80 * var(--u)))}}   /* a escala cresce com a tela até 2560 px e para ali: o conteúdo fica no centro, com a margem de 80u */
 
 /* ===== 2 · Base ===== */
 *{box-sizing:border-box}
@@ -79,36 +76,27 @@ h1,h2,h3,p,figure,ul{margin:0;padding:0;font-weight:400}
 h1,h2,h3{font-size:inherit}     /* o tamanho vem sempre de um papel (t-*), nunca do padrão do navegador */
 ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a,summary,button{-webkit-tap-highlight-color:transparent}
-a:focus-visible,summary:focus-visible,button:focus-visible,.campo:focus-visible{outline:calc(2 * var(--px)) solid currentColor;outline-offset:calc(6 * var(--px))}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,.campo:focus-visible{outline:calc(2 * var(--px)) solid currentColor;outline-offset:calc(6 * var(--px))}
 .wrap{padding-inline:var(--margem)}
 .sem-quebra{white-space:nowrap}   /* "E-mails" não se parte no hífen em colunas estreitas */
 .skip{position:fixed;left:calc(16 * var(--px));top:calc(-80 * var(--px));z-index:1100;background:#fff;padding:calc(16 * var(--px))}
 .skip:focus{top:calc(10 * var(--px))}
-.so-leitor{position:absolute;width:calc(1 * var(--px));height:calc(1 * var(--px));overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* texto só para leitor de tela (aviso do carrossel) */
 
-/* Papéis de texto: serifa no destaque, Inter Tight no apoio (NOSSO-GOSTO) */
-.t-display,.t-titulo-1,.t-titulo-2,.t-titulo-3,.t-nome{font-family:var(--serif);font-weight:400;font-optical-sizing:auto;text-wrap:balance}
+/* Papéis de texto: o tamanho, a entrelinha e o espaço entre as letras de cada um (a família, na seção 14) */
+.t-display,.t-titulo-2,.t-nome{font-family:var(--serif);font-weight:400;font-optical-sizing:auto;text-wrap:balance}
 .t-display{font-size:var(--n1);line-height:.98;letter-spacing:-.045em}
-.t-titulo-1{font-size:var(--n2);line-height:1.02;letter-spacing:-.04em}
 .t-titulo-2{font-size:var(--n3);line-height:1.05;letter-spacing:-.04em}
-.t-titulo-3{font-size:var(--n4);line-height:1.1;letter-spacing:-.03em}
 .t-nome{font-size:var(--n5);line-height:1.08;letter-spacing:-.03em}
 .t-destaque{font-size:var(--n5);line-height:1.1;letter-spacing:-.02em}
 .t-texto{font-size:var(--n6);line-height:1.5;text-wrap:pretty}
 .t-rotulo{font-size:var(--n7);line-height:1.33;letter-spacing:.11em;text-transform:uppercase;font-weight:400;font-feature-settings:"liga","kern","tnum"}
 .t-legenda{font-size:var(--n7);line-height:1.5;color:var(--muted)}
 
-/* Botões: a base é o CTA, o da Squarespace (/solutions/beauty, cta--primary): bloco de canto 4, rótulo em caixa alta,
-   preto que vira cinza claro e a seta que entra por uma janela (o canto, redondo desde 07/12, abaixo); o mesmo em todos os CTAs, também no Vamos conversar da
-   abertura. Os cards, as capas e os campos têm o canto dele (--raio = --botao-raio). Altura 56 (20 + linha de 16 + 20),
-   × 1,08 (--escala-cta). Em 06/12, a pedido do Jean ("teria como colocar o botão que estava quadradinho? com design
-   preto", "coloca isso nos d+ também"), volta como estava até 05/12, depois de algumas horas no da Instrument (redondo;
-   no Git, em 399da78). Os botões do cabeçalho (seção 3) e a pílula Ver case (seção 13) seguem os da Instrument.
-   Desde 07/12, o canto redondo, o mesmo dos botões do cabeçalho (999), a pedido do Jean ("aumentar significativamente o
-   rounds como do header"); o resto do CTA não muda. Os cards, as capas e os campos seguem no canto de 4 (--botao-raio),
-   e o Menu do celular também; até 07/12, o CTA também era de 4 (no Git, em b1346f1).
-   CTA: parado, a seta fica escondida na janela (16 de largura, 8 depois do rótulo, 4 para dentro da margem direita) e o
+/* Botões: a base é o CTA. Redondo, rótulo em caixa alta, preto que vira cinza claro e a seta que entra por uma janela;
+   o mesmo em todos os CTAs, também no Vamos conversar da abertura. Altura 56 (20 + linha de 16 + 20), × 1,08
+   (--escala-cta). Os botões do cabeçalho ficam na seção 3 e a pílula Ver case, na 13.
+   Parado, a seta fica escondida na janela (16 de largura, 8 depois do rótulo, 4 para dentro da margem direita) e o
    rótulo anda metade desse espaço para a direita, para ficar no centro do botão. No hover e no foco, o rótulo vai a −4,
    a janela a +2 e a seta entra da esquerda (entra em 0,35 s, sai em 0,25 s). No toque e com reduced-motion, tudo parado,
    com a seta à vista. */
@@ -123,68 +111,39 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.campo:focus-visible{
 @media(hover:none),(prefers-reduced-motion:reduce){
   .cta .cta-rotulo,.cta .cta-seta,.cta .cta-seta .arrow-icon,.cta:is(:hover,:focus-visible) .cta-rotulo,.cta:is(:hover,:focus-visible) .cta-seta,.cta:is(:hover,:focus-visible) .cta-seta .arrow-icon{translate:none;transition:none}
 }
-/* Só a seta (as setas das frentes): redondo, de 48. No hover, o fundo desce um tom (suave → fio) e a seta passa pela
-   própria janela na horizontal: sai para o lado em que aponta, e uma igual entra pelo lado oposto. */
-.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:calc(999 * var(--px));transition:background-color var(--botao-cor),color var(--botao-cor)}
-.suave{background:var(--soft);color:var(--ink)}
-.suave:hover{background:var(--line)}
-.pill .arrow-icon{--passa-x:calc(20 * var(--px));--passa-y:calc(0 * var(--px))}   /* a passagem, no desenho do svg: na horizontal */
-.pill .seta-dir,.pill .seta-esq{--passa-y:calc(-20 * var(--px))}   /* nestas o svg está girado: a diagonal do desenho é a horizontal da tela */
-.pill .arrow-icon g{transition:translate var(--botao-mov)}
-.pill .arrow-icon g+g{translate:calc(-1 * var(--passa-x)) calc(-1 * var(--passa-y))}   /* a cópia espera fora da janela (o svg recorta), do lado oposto */
-.pill:hover .arrow-icon g{translate:var(--passa-x) var(--passa-y)}
-.pill:hover .arrow-icon g+g{translate:0 0}
-.pill:disabled{background:var(--soft);color:var(--muted);cursor:not-allowed}   /* desativada: cores sólidas da identidade, nunca transparência */
 
-/* Fio de 1 px + rótulo "01 / Nome" à esquerda (NOSSO-GOSTO) */
-.secao-rotulo{border-top:calc(1 * var(--px)) solid var(--line);padding-top:calc(16 * var(--u));display:flex;justify-content:space-between;gap:calc(24 * var(--u))}
-.secao-rotulo>span{color:var(--muted)}
-
-/* Ícones (ICONES.md): ver-case.svg; 12 px no cabeçalho, 16 px no CTA e nas setas redondas, traço 1,25, cor do texto */
+/* Ícones: traço de 1,25 que não engrossa com o tamanho, na cor do texto */
 .arrow-icon{flex-shrink:0;stroke-width:1.25;vertical-align:middle}
-.arrow-icon *,.cap-icon *,.link-icon *,.canal-icon *{vector-effect:non-scaling-stroke}
-.arrow-12{width:calc(12 * var(--px));height:calc(12 * var(--px))}
+.arrow-icon *,.canal-icon *{vector-effect:non-scaling-stroke}
 .arrow-16{width:calc(16 * var(--px));height:calc(16 * var(--px))}
-
-@media(max-width:767px){
-  .secao-rotulo{padding-top:calc(16 * var(--px))}
-  .secao-rotulo>span{display:none}
-}
 
 /* ===== 3 · Cabeçalho (fixo; logo no centro e botões dos dois lados) ===== */
 .site-header{transition:transform .3s ease-in-out;position:sticky;top:0;z-index:1000;background:var(--paper);min-height:var(--topo);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(24 * var(--u));padding-inline:var(--margem)}
 .site-header.escondido{transform:translateY(-100%)}   /* some ao descer e volta ao subir (main.js) */
-/* Os botões Projetos, Sobre mim e Contato, idênticos aos do cabeçalho da Instrument (o button-small com o abacus, medidos em
-   05/12 nas regras e na tela dela, de 1024 a 1920), a pedido do Jean: "queria idêntico ao instrument", com a reavaliação dos
-   nossos usos. Os números dela, na unidade do site (o px de 1440 vira u, sem arredondar; o que lá é fixo, aqui é px; o que lá
-   cresce, aqui é max(px, u)): o link na altura do cabeçalho, com 5 dos lados e 0 nas pontas; a forma redonda, com a borda
-   transparente de 2, 3 × 10 por dentro (2 + 3 + 16 + 3 + 2 = 26) e o rótulo de 12/16 em caixa alta, +0,11em, 400: o t-rotulo,
-   sem acréscimo. O fundo é a tinta a 11,8% sobre o papel, misturada e sólida (--tinta-sombra; lá, a mesma tinta por
-   transparência): o mesmo tom, e o Nunca do cinza por transparência segue valendo. Sem seta: o Contact dela não tem ícone
-   (por isso, também sem o vão de 6 da forma dela, que só separa o rótulo de um ícone).
-   Lá, o rótulo desce 5% para centrar as maiúsculas da Instrument Sans; na Inter Tight elas já ficam no centro da linha.
-   A conta (main.js) é a forma cheia na tinta, 1 px maior de cada lado, com o rótulo no papel por cima: surge ou desliza até
-   o botão do mouse ou do foco e, ao sair, some. Desde 06/12, a barra é a mesma em todas as páginas, como na home, a pedido
-   do Jean ("não tem meio termo"): a conta não fica parada no botão da página atual, como lá (e aqui, até 06/12, nos
-   projetos e no contato). No foco, a borda da forma vai à tinta e o contorno de 2 fica a 2 dela. */
+/* Os botões Projetos, Sobre mim e Contato: o link na altura do cabeçalho, com 5 dos lados e 0 nas pontas; a forma
+   redonda, com a borda transparente de 2, 3 × 10 por dentro (2 + 3 + 16 + 3 + 2 = 26) e o rótulo no t-rotulo, sem
+   acréscimo. O fundo é a tinta a 11,8% sobre o papel (--tinta-sombra). Sem seta.
+   A conta (main.js) é a forma cheia na tinta, 1 px maior de cada lado, com o rótulo no papel por cima: surge ou desliza
+   até o botão do mouse ou do foco e, ao sair, some; não fica parada no botão da página atual. No foco, a borda da forma
+   vai à tinta e o contorno de 2 fica a 2 dela. */
 .nav{position:relative;display:flex;align-self:stretch}
 .nav--dir{justify-content:flex-end}
 .nav a{position:relative;display:flex;align-items:center;padding-inline:calc(5 * var(--px));transition:color .3s linear}
 .nav a:first-of-type{padding-left:0}
 .nav a:last-of-type{padding-right:0}
-.nav-forma{display:inline-flex;align-items:center;justify-content:center;padding:max(calc(3 * var(--px)),calc(3 * var(--u))) max(calc(10 * var(--px)),calc(10 * var(--u)));border:calc(2 * var(--px)) solid transparent;border-radius:999px;background:var(--tinta-sombra);transition:background-color .25s ease-in-out,color .25s ease-in-out,outline .25s ease-in-out}   /* altura 26 = 2 + 3 + 16 + 3 + 2, como lá */
+.nav-forma{display:inline-flex;align-items:center;justify-content:center;padding:max(calc(3 * var(--px)),calc(3 * var(--u))) max(calc(10 * var(--px)),calc(10 * var(--u)));border:calc(2 * var(--px)) solid transparent;border-radius:999px;background:var(--tinta-sombra);transition:background-color .25s ease-in-out,color .25s ease-in-out,outline .25s ease-in-out}   /* altura 26 = 2 + 3 + 16 + 3 + 2 */
 .nav-rotulo{position:relative;z-index:2}   /* acima da conta */
 .nav a.sob-a-conta{color:var(--paper)}
 .nav-conta{position:absolute;left:0;top:0;z-index:1;width:0;height:0;border-radius:999px;background:var(--ink);opacity:0;pointer-events:none}
-.nav-conta.anda{transition:transform .3s cubic-bezier(.5,1,.89,1),width .3s cubic-bezier(.5,1,.89,1),height .3s cubic-bezier(.5,1,.89,1),opacity .3s linear}   /* desliza: 0,3 s na curva easeOutQuad da Instrument */
+.nav-conta.anda{transition:transform .3s cubic-bezier(.5,1,.89,1),width .3s cubic-bezier(.5,1,.89,1),height .3s cubic-bezier(.5,1,.89,1),opacity .3s linear}   /* desliza: 0,3 s, easeOutQuad */
 .nav-conta.surge{transition:opacity .3s linear}   /* surge no lugar ou some: 0,3 s, linear */
 .nav a:focus-visible{outline:none}
-.nav a:focus-visible .nav-forma{border-color:var(--ink);outline:calc(2 * var(--px)) solid var(--ink);outline-offset:calc(2 * var(--px))}   /* o foco da Instrument: a borda na tinta e o contorno de 2, a 2 */
+.nav a:focus-visible .nav-forma{border-color:var(--ink);outline:calc(2 * var(--px)) solid var(--ink);outline-offset:calc(2 * var(--px))}   /* no foco, a borda na tinta e o contorno de 2, a 2 */
 @media(prefers-reduced-motion:reduce){.nav a,.nav-forma,.nav-conta.anda,.nav-conta.surge{transition:none}}
-.menu-botao{font-weight:500;letter-spacing:.08em}   /* Menu em 500, com o espaçamento do CTA; a navegação do topo, desde 05/12, no t-rotulo, como na Instrument (de 15/11 a 05/12, em 550); a pílula Ver case, desde 06/12, no button-medium dela (seção 13) */
+.menu-botao{font-weight:500;letter-spacing:.08em}
 .menu-botao::after{content:"";position:absolute;inset:calc(-8 * var(--px)) 0}   /* a área de toque passa do texto: 48 de altura */
 .logo{display:flex;align-items:center;align-self:stretch}   /* o link ocupa a altura do cabeçalho, e o nome fica no meio */
-.logo span{white-space:nowrap;font-family:var(--serif);font-weight:600;font-size:var(--n5);line-height:1;letter-spacing:.06em;text-transform:uppercase;font-optical-sizing:auto;text-box:trim-both cap alphabetic}     /* a logo provisória, enquanto a própria amadurece (identidade/marca/): "JEAN ANDRADE" na Newsreader com peso 600, em maiúsculas, no n5 (25u; 18 px no celular), com +6% entre as letras; a caixa vai da altura das maiúsculas à linha de base, para o nome ficar no centro do cabeçalho. O peso 600 é só da logo; no texto, a ênfase é só o itálico (princípio 8) */
+.logo span{white-space:nowrap;font-family:var(--serif);font-weight:600;font-size:var(--n5);line-height:1;letter-spacing:.06em;text-transform:uppercase;font-optical-sizing:auto;text-box:trim-both cap alphabetic}     /* o nome numa linha, com a caixa da altura das maiúsculas à linha de base, para ficar no centro do cabeçalho (a família, o peso e o tamanho, na seção 14) */
 .menu-botao,.menu-painel{display:none}
 
 @media(max-width:767px){
@@ -197,9 +156,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.campo:focus-visible{
   .menu-painel a{display:flex;justify-content:space-between;align-items:center;padding:calc(16 * var(--px)) 0;border-bottom:calc(1 * var(--px)) solid var(--line);font-family:var(--serif);font-size:var(--n3);line-height:1.05;letter-spacing:-.03em}
 }
 
-/* ===== 4 · Trilha (fio embaixo, rótulos em cinza) =====
-   Duas partes: a barra (fio de 1 px, 48u de altura, 16u entre o texto e o fio) e o caminho (rótulos com 12u entre eles).
-   No case e no contato, a trilha é a barra, com o caminho dentro (no case, também as tags). A home não tem trilha. */
+/* ===== 4 · Trilha (só no contato) =====
+   O caminho, com os rótulos em cinza e 12u entre eles; a camada calma (seção 22) tira o fio e a caixa alta. */
 .case-trilha{margin:calc(48 * var(--u)) var(--margem) 0;min-height:calc(48 * var(--u));padding-bottom:calc(16 * var(--u));border-bottom:calc(1 * var(--px)) solid var(--line);color:var(--muted)}
 .caminho{display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(4 * var(--px)) calc(12 * var(--u))}
 .caminho>*{white-space:nowrap}
@@ -221,41 +179,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.campo:focus-visible{
   .abertura .cta{margin-top:calc(24 * var(--px))}
 }
 
-/* ===== 6 · Carrossel (prévia das peças: mesma largura, alturas variadas, o canto do CTA; anda sozinho, e também pelas pílulas ou arrastando) ===== */
-.carrossel{position:relative;margin-top:calc(192 * var(--u));overflow:hidden;overflow:clip}   /* clip: o foco no teclado não rola a faixa por baixo */
-/* Andando, a faixa vai de borda a borda da tela: os cards entram e saem pela borda. Parada (reduced-motion), é cortada
-   8 px antes da margem: a margem (72u) passa do vão (64u), e o card anterior apareceria na borda esquerda; os 8 px são
-   a folga do contorno do foco */
-@media(min-width:768px) and (prefers-reduced-motion:reduce){.carrossel{clip-path:inset(0 0 0 calc(var(--margem) - calc(8 * var(--px))))}}
-/* Cards alinhados pela base: imagens e legendas seguem uma borda comum (NOSSO-GOSTO).
-   A faixa começa na borda comum, com ou sem JavaScript. */
-.carrossel-faixa{display:flex;align-items:flex-end;gap:calc(64 * var(--u));padding-left:var(--margem);will-change:transform;touch-action:pan-y;cursor:grab}
-.carrossel-faixa.arrastando{cursor:grabbing}
-.carrossel-faixa.animando{transition:transform .7s cubic-bezier(.25,.1,.25,1)}
-.carrossel-item{flex:none;display:block;width:calc(306 * var(--u));user-select:none;-webkit-user-drag:none}
-.carrossel-card{display:flex;align-items:center;justify-content:center;border-radius:var(--raio);overflow:hidden}
-.carrossel-card img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-/* Legenda: nome em serifa + categoria curta; o mesmo respiro de 01 / Trabalhos */
-.carrossel-legenda{display:flex;flex-direction:column;gap:calc(8 * var(--u));margin-top:calc(24 * var(--u))}
-.carrossel-legenda b{font-weight:400}
-a.carrossel-item:hover .t-nome{text-decoration:underline;text-underline-offset:calc(4 * var(--px));text-decoration-thickness:calc(1 * var(--px))}
-.p-1x1{aspect-ratio:1 / 1}
-.p-email{aspect-ratio:1200 / 831}         /* a proporção do card é a da peça: preenche sem corte */
-.p-alta{aspect-ratio:4 / 5}     /* as artes em HTML do carrossel: a Janela em 4:5 e o Cartaz em 3:2 */
-.p-larga{aspect-ratio:1.5}
-.carrossel-nav{display:flex;justify-content:flex-end;gap:calc(8 * var(--u));margin-top:calc(32 * var(--u))}
-/* pílulas redondas de 48, só com a seta: o mesmo ver-case.svg (ICONES.md P6), girado para os lados */
-.carrossel-nav .pill{width:calc(48 * var(--u));height:calc(48 * var(--u));padding:0}   /* a cor e o hover vêm de .suave, como a pílula da abertura */
-.seta-dir{rotate:45deg}
-.seta-esq{rotate:-135deg}
+/* ===== 6 · Artes em HTML =====
+   Os dois formatos, a Janela (clara) e o Cartaz (escuro), só com as duas fontes: o rótulo em cima, a frase (na Janela,
+   dentro da janela) e a assinatura embaixo, à esquerda. As medidas de dentro vêm em cqmin (1% do lado menor da arte),
+   para a arte ficar igual em qualquer tamanho de card. Rótulo e assinatura no t-rotulo. */
 
-/* Artes em HTML, os formatos-base (Janela para UX, Cartaz para Direção de arte), só com as duas fontes: o rótulo em cima,
-   a frase (na Janela, dentro da janela) e a assinatura embaixo, à esquerda. As medidas de dentro vêm em cqmin (1% do lado
-   menor da arte), tiradas do 01 / Trabalhos do site anterior a 1440 px, em que o lado menor é 410,67 na Janela e 634 no
-   Cartaz. Janela (UX, claro): margem 36; janela de fio #565e50, com 30 em cima e embaixo e 25 dos lados; frase 63,36
-   (altura de linha .95, -.04em); três linhas #87917d, com 28 acima e 10 entre elas, a última com 52%. Cartaz (Direção de
-   arte, escuro): margem 36; frase 103,68 (altura de linha .84, -.05em), com a ênfase em itálico verde-claro. Rótulo e
-   assinatura no t-rotulo, 12u, o mínimo. */
 .arte{container-type:size;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:calc(8 * var(--u))}
 .arte.arte-ux{background:#e3e7dc;color:var(--ink);--arte-m:8.766cqmin}     /* duas classes: vencem o fundo neutro de .work-media */
 .arte.arte-id{background:#202c30;color:#f4f0e7;--arte-m:5.678cqmin}
@@ -271,211 +199,49 @@ a.carrossel-item:hover .t-nome{text-decoration:underline;text-underline-offset:c
 .arte-linhas>span{height:calc(1 * var(--px));background:#87917d}
 .arte-linhas>span:last-child{width:52%}
 
-@media(max-width:767px){
-  .carrossel{margin-top:calc(64 * var(--px))}
-  .carrossel-faixa{gap:calc(24 * var(--px))}
-  .carrossel-item{width:calc(248 * var(--px))}   /* 306u no desktop = 3 colunas da grade; no celular, 248 (na grade de 8) */
-  .carrossel-nav{gap:calc(8 * var(--px));margin-top:calc(24 * var(--px))}
-  .carrossel-nav .pill{width:calc(48 * var(--px));height:calc(48 * var(--px));padding:0}
-}
-
-/* ===== 7 · 01 / Trabalhos (grande com 8 colunas e pequeno com 4; desnível de 72; vão de 96 a partir de 1100 px) ===== */
-.trabalhos{margin-top:calc(136 * var(--u))}   /* a mesma distância da abertura que Projetos tinha */
-.trabalhos .secao-rotulo{margin-bottom:calc(40 * var(--u))}
-.works-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);row-gap:calc(96 * var(--u));align-items:start}
+/* ===== 7 · Card de projeto (a base; a lista, nas seções 22 e 23) ===== */
 .work-card{display:block;min-width:0}
-.size-lg{grid-column:span 8}
-.size-sm{grid-column:span 4}
-/* O quebra-cabeça, de quatro em quatro: 1) grande, 845 × 528; 2) pequeno, 339 × 513, 72 abaixo (e 72 à direita,
-   a partir de 1100 px); 3) pequeno, quadrado, alinhado por baixo com o 4) grande, 4:3 */
-.works-list>.work-card:nth-child(4n+2){margin-top:calc(72 * var(--u))}
-.works-list>.work-card:nth-child(4n+3){align-self:end}
+
 .work-media{border-radius:var(--raio);overflow:hidden;background:var(--soft);aspect-ratio:1 / 1;display:flex}
-.size-lg .work-media{aspect-ratio:4 / 3}
-.works-list>.work-card:nth-child(4n+1) .work-media{aspect-ratio:845 / 528}
-.works-list>.work-card:nth-child(4n+2) .work-media{aspect-ratio:339 / 513}
-/* Encaixes: nos dois pequenos de 01 / Trabalhos, um encaixe reto virado para o grande, nas guias da grade: tira os 72 de
-   cima da primeira coluna inteira do lado do grande, até a guia dela (no 3, a coluna 4; no 2, até a guia da direita da
-   coluna 10, por causa do recuo de 72; sem o recuo, uma coluna). --nx é essa guia (uma coluna = (largura do card de 4
-   colunas − 3 vãos) / 4) e --nh, a altura: 72 no desktop, em % do card (72/411 no 3; 72/513 no 2), para acompanhar a arte
-   no tablet, onde o card fica menor em u. Todos os cantos têm o canto do CTA (desde 23/11; antes, 18u), também os do encaixe, pelo shape();
-   sem o shape(), o encaixe fica com os cantos retos (polygon) e o card, com o raio só nos cantos de fora. No celular, sem
-   encaixe. */
-@media(min-width:768px){
-  .works-list>.work-card:nth-child(4n+3) .work-media{--nx:calc(75% + .75 * var(--vao));--nh:17.532%;clip-path:polygon(0 0,var(--nx) 0,var(--nx) var(--nh),100% var(--nh),100% 100%,0 100%)}
-  .works-list>.work-card:nth-child(4n+2) .work-media{--nx:calc(25% - .75 * var(--vao));--nh:14.035%;clip-path:polygon(var(--nx) 0,100% 0,100% 100%,0 100%,0 var(--nh),var(--nx) var(--nh))}
-}
-@supports (clip-path:shape(from 0 0,line to 0 0)){
-  @media(min-width:768px){
-    .works-list>.work-card:nth-child(4n+3) .work-media{clip-path:shape(from 0 var(--raio),arc to var(--raio) 0 of var(--raio) cw,
-      hline to calc(var(--nx) - var(--raio)),arc to var(--nx) var(--raio) of var(--raio) cw,
-      vline to calc(var(--nh) - var(--raio)),arc to calc(var(--nx) + var(--raio)) var(--nh) of var(--raio) ccw,
-      hline to calc(100% - var(--raio)),arc to 100% calc(var(--nh) + var(--raio)) of var(--raio) cw,
-      vline to calc(100% - var(--raio)),arc to calc(100% - var(--raio)) 100% of var(--raio) cw,
-      hline to var(--raio),arc to 0 calc(100% - var(--raio)) of var(--raio) cw,close)}
-    .works-list>.work-card:nth-child(4n+2) .work-media{clip-path:shape(from calc(var(--nx) + var(--raio)) 0,
-      hline to calc(100% - var(--raio)),arc to 100% var(--raio) of var(--raio) cw,
-      vline to calc(100% - var(--raio)),arc to calc(100% - var(--raio)) 100% of var(--raio) cw,
-      hline to var(--raio),arc to 0 calc(100% - var(--raio)) of var(--raio) cw,
-      vline to calc(var(--nh) + var(--raio)),arc to var(--raio) var(--nh) of var(--raio) cw,
-      hline to calc(var(--nx) - var(--raio)),arc to var(--nx) calc(var(--nh) - var(--raio)) of var(--raio) ccw,
-      vline to var(--raio),arc to calc(var(--nx) + var(--raio)) 0 of var(--raio) cw,close)}
-  }
-}
+
 .work-media img{width:100%;height:100%;object-fit:contain}
 .work-media.arte{width:100%}
 .work-caption{margin-top:calc(24 * var(--u));padding-right:calc(16 * var(--u))}
-.work-caption .t-texto{margin-top:calc(8 * var(--u));color:var(--muted);max-width:42ch}
-.work-caption b{font-weight:400;white-space:nowrap}             /* seta ↗ do projeto com case (ICONES.md: continua caractere) */
-.work-tags{display:flex;flex-wrap:wrap;gap:calc(16 * var(--u));margin-top:calc(16 * var(--u));color:var(--muted)}
 a.work-card:hover .t-nome{text-decoration:underline;text-underline-offset:calc(4 * var(--px));text-decoration-thickness:calc(1 * var(--px))}
 
-@media(min-width:1100px){
-  .works-list>.work-card:nth-child(4n+2){margin-left:calc(72 * var(--u))}
-  .works-list>.work-card:nth-child(4n+2) .work-media{--nx:calc(50% - 36 * var(--u) - .5 * var(--vao))}   /* com o recuo, o encaixe vai até a guia da coluna 10 */
-}
-@media(max-width:767px){
-  .trabalhos{margin-top:calc(80 * var(--px))}
-  .trabalhos .secao-rotulo{margin-bottom:calc(32 * var(--px))}
-  .works-list{row-gap:calc(56 * var(--px))}
-  .size-lg,.size-sm{grid-column:1 / -1}
-  .works-list>.work-card:nth-child(4n+2){margin-top:0}
-  .works-list>.work-card:nth-child(n) .work-media{aspect-ratio:1 / 1}
-}
-
-/* ===== 8 · 02 / Atuação (díptico 5/7: frase em serifa à esquerda, lista à direita) ===== */
-.atuacao{margin-top:calc(152 * var(--u))}
-.atuacao .secao-rotulo{margin-bottom:calc(72 * var(--u))}
-.diptico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start}
-.diptico>h3{grid-column:1 / span 5}
-.capabilities{grid-column:6 / span 7}
-.capabilities details{display:flow-root;border-top:calc(1 * var(--px)) solid var(--line)}   /* flow-root: a margem do texto fica dentro, e a altura animada bate (main.js) */
-.capabilities details:last-child{border-bottom:calc(1 * var(--px)) solid var(--line)}
-/* item com 64 de altura: texto 17/24 + 20 em cima e embaixo; o ícone não muda a altura da linha (ICONES.md) */
-summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:calc(12 * var(--px));list-style:none;padding:calc(20 * var(--u)) 0;line-height:1.41}
-summary::-webkit-details-marker{display:none}
-.cap-name{display:flex;align-items:center;gap:calc(12 * var(--px));font-weight:400}
-.cap-icon{width:calc(18 * var(--px));height:calc(18 * var(--px));flex-shrink:0;stroke-width:1.25;color:var(--muted);translate:0 .08em;transition:color .3s}
-summary:hover .cap-icon,details[open] .cap-icon{color:var(--ink)}
-.cap-toggle{border:calc(1 * var(--px)) solid #aaa69f;border-radius:50%;width:calc(20 * var(--px));height:calc(20 * var(--px));display:grid;place-items:center;font-size:calc(15 * var(--px));line-height:1;color:var(--muted);flex-shrink:0;transition:transform .3s ease-in-out}
-details[open] .cap-toggle{transform:rotate(45deg)}
-details.fechando .cap-toggle{transform:none}
-details .t-texto{color:var(--muted);max-width:44ch;margin:0 calc(32 * var(--u)) calc(16 * var(--u)) calc(30 * var(--px))}
-details>a{display:inline-flex;align-items:center;margin:0 0 calc(24 * var(--u)) calc(30 * var(--px));text-decoration:underline;text-underline-offset:calc(4 * var(--px));text-decoration-thickness:calc(1 * var(--px))}
-.link-icon{width:calc(16 * var(--px));height:calc(16 * var(--px));stroke-width:1.25;margin-left:calc(6 * var(--px))}
-
-@media(max-width:1023px){
-  .diptico>h3,.capabilities{grid-column:1 / -1}
-  .capabilities{margin-top:calc(48 * var(--u))}
-}
-@media(max-width:767px){
-  .atuacao{margin-top:calc(80 * var(--px))}
-  .atuacao .secao-rotulo{margin-bottom:calc(32 * var(--px))}
-  .capabilities{margin-top:calc(32 * var(--px))}
-  summary{padding:calc(16 * var(--px)) 0;line-height:calc(24 * var(--px))}     /* linha de 56 (16 + 24 + 16) */
-}
-
-/* ===== 9 · 03 / Contato (identidade: centralizado, serifa com itálico, respiro 160 / 128) ===== */
-.contato{text-align:center;padding:calc(160 * var(--u)) var(--margem) calc(128 * var(--u))}
-.contato h2{margin:calc(32 * var(--u)) 0 calc(16 * var(--u))}
-.contato p{color:var(--muted)}
-
-@media(max-width:767px){
-  .contato{padding:calc(96 * var(--px)) var(--margem) calc(80 * var(--px))}
-  .contato h2{margin:calc(24 * var(--px)) 0 calc(16 * var(--px))}
-}
-
-/* ===== 10 · Rodapé (identidade: "Forma, função e significado." em serifa; Projetos e Contato) ===== */
+/* ===== 10 · Rodapé: o fundo invertido (o resto, na seção 26) ===== */
 .rodape{background:var(--inverse);color:var(--inverse-ink);padding-top:calc(64 * var(--u))}
-/* as duas metades da identidade (1fr 1fr) sobre a grade de 12: a coluna da direita começa na coluna 7 */
-.rodape-topo,.rodape-nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao)}
-.rodape-topo>:first-child,.rodape-nav>:first-child{grid-column:1 / span 6}
-.rodape-topo>:last-child,.rodape-nav>:last-child{grid-column:7 / -1}
-.rodape-topo{padding-bottom:calc(64 * var(--u));align-items:center}
-.rodape-topo>.t-titulo-1{line-height:.95;letter-spacing:-.03em}
-.rodape-topo .t-rotulo{color:var(--inverse-muted)}
-.rodape-topo .t-destaque{margin:calc(24 * var(--u)) 0}
-.rodape-nav{border-top:calc(1 * var(--px)) solid var(--inverse-line);padding-block:calc(48 * var(--u)) calc(56 * var(--u))}
-.rodape-nav h2{color:var(--inverse-muted);margin-bottom:calc(24 * var(--u))}
-.rodape-nav a,.rodape-nav p{display:block;width:fit-content;color:var(--inverse-link);margin-bottom:calc(8 * var(--u))}
-.rodape a:not(.pill):hover{text-decoration:underline;text-underline-offset:calc(4 * var(--px))}   /* a pílula "Voltar ao início" fica sem sublinhado, como as outras pílulas */
+
+.rodape a:hover{text-decoration:underline;text-underline-offset:calc(4 * var(--px))}
 .rodape a:focus-visible{outline-color:#fff}
-.rodape-base{padding-block:calc(24 * var(--u)) calc(64 * var(--u));display:flex;justify-content:space-between;gap:calc(16 * var(--px));color:var(--inverse-muted)}
 
 @media(max-width:767px){
   .rodape{padding-top:calc(48 * var(--px))}
-  .rodape-topo{grid-template-columns:1fr;row-gap:calc(32 * var(--px));padding-bottom:calc(40 * var(--px))}
-  .rodape-nav{grid-template-columns:1fr 1fr;gap:calc(24 * var(--px));padding-block:calc(32 * var(--px))}
-  .rodape-topo>:first-child,.rodape-topo>:last-child,.rodape-nav>:first-child,.rodape-nav>:last-child{grid-column:auto}
-  .rodape-nav h2{margin-bottom:calc(16 * var(--px))}
-  .rodape-base{flex-direction:column;gap:calc(8 * var(--px));padding-bottom:calc(48 * var(--px))}
 }
 
-/* ===== 11 · Página de case (estrutura e medidas do case da Instrument, /work/pagerduty; aparência da identidade:
-   fundo branco, serifa, fios e peça inteira) ===== */
-/* Abertura como o case da Instrument /work/deadstock-coffee: título centralizado 144u abaixo do cabeçalho, com o apoio
-   24u abaixo (como a abertura da home) → trilha 64u abaixo, terminando no nome do trabalho, com as tags à direita →
-   peça 32u abaixo */
-.case-cabeca{text-align:center;padding:calc(144 * var(--u)) var(--margem) 0}
-.case-cabeca p{margin-top:calc(24 * var(--u));color:var(--muted)}
+/* ===== 11 · A trilha em grade e a mídia da peça (3:2, no centro) ===== */
+
 .case-trilha{margin-top:calc(64 * var(--u));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:end}   /* a barra vem da trilha (seção 4) */
 .case-trilha .caminho{grid-column:1 / span 7}
-.case-tags{grid-column:8 / -1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(16 * var(--u));color:var(--muted)}   /* as tags de 01 / Trabalhos */
-.case-peca{margin:calc(32 * var(--u)) var(--margem) 0}
 .case-peca-midia{border-radius:var(--raio);overflow:hidden;aspect-ratio:1.5;display:flex;align-items:center;justify-content:center;padding:calc(64 * var(--u))}
-.case-peca-midia img{width:100%;height:100%;object-fit:contain}
-/* Linhas: fio de 1 px; rótulo "01 / Nome" à esquerda (colunas 1–4) e conteúdo à direita (5–12), os dois 16u abaixo
-   do fio, a cada 96u; linhas consecutivas ficam a 48u. 01 / Visão geral só com a frase real da peça, em serifa; 02 / Papel com Disciplina e Formato.
-   Desafio, ideia e resultado entram depois como linhas novas. */
-.case-linha{margin:calc(96 * var(--u)) var(--margem) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;border-top:calc(1 * var(--px)) solid var(--line);padding-top:calc(16 * var(--u))}
-.case-linha + .case-linha{margin-top:calc(48 * var(--u))}
-.case-linha>h2{grid-column:1 / span 4}
-.case-linha>div{grid-column:5 / -1;min-width:0}
-.case-frase{max-width:calc(720 * var(--u))}
-.case-linha .t-texto{margin-top:calc(24 * var(--u));color:var(--muted);max-width:60ch}   /* para os textos que vierem, embaixo da frase */
-.case-papel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--vao)}   /* Disciplina e Formato em 4 colunas cada */
-.case-papel h3{color:var(--muted);margin-bottom:calc(16 * var(--u))}
-.case-papel li{padding-block:calc(4 * var(--u))}
-/* Continuidade: uma linha na mesma grade da ficha, com um próximo projeto nas cinco páginas. */
-.case-proximo{margin-top:calc(96 * var(--u));padding-bottom:0}
-.case-proximo .secao-rotulo{margin-bottom:calc(24 * var(--u))}
-.case-seguinte{display:flex;align-items:center;justify-content:space-between;gap:var(--vao);font-size:var(--n4);line-height:1.15;min-height:48px;padding-block:calc(16 * var(--u));border-bottom:calc(1 * var(--px)) solid var(--line)}
-.case-seguinte>span:last-child{flex:none;font-size:var(--n5)}
-.case-seguinte:hover{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
-.proximo-cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);row-gap:calc(96 * var(--u))}
-.proximo-cards>.work-card{grid-column:span 3}
-@media(min-width:768px) and (max-width:1023px){.proximo-cards>.work-card{grid-column:span 4}}
 
 @media(max-width:767px){
-  .case-cabeca{padding-top:calc(72 * var(--px))}
   .case-trilha{margin-top:calc(32 * var(--px));min-height:calc(48 * var(--px));grid-template-columns:1fr;row-gap:calc(8 * var(--px))}
-  .case-trilha .caminho,.case-tags{grid-column:1 / -1}
-  .case-tags{justify-content:flex-start}   /* no celular, as tags descem para baixo da trilha */
-  .case-cabeca p{margin-top:calc(16 * var(--px))}
-  .case-peca{margin-top:calc(32 * var(--px))}
+  .case-trilha .caminho{grid-column:1 / -1}
   .case-peca-midia{aspect-ratio:1.5;padding:calc(24 * var(--px))}
-  .case-linha{margin-top:calc(64 * var(--px));row-gap:calc(24 * var(--px))}
-  .case-linha + .case-linha{margin-top:calc(48 * var(--px))}
-  .case-linha>h2,.case-linha>div{grid-column:1 / -1}
-  .case-papel{grid-template-columns:1fr;row-gap:calc(32 * var(--px))}
-  .case-proximo{margin-top:calc(64 * var(--px));padding-bottom:0}
-  .proximo-cards{row-gap:calc(56 * var(--px))}   /* como os cards de Trabalhos no celular */
-  .proximo-cards>.work-card{grid-column:1 / -1}
 }
 
-
-/* ===== 12 · Página de contato (fluxo da Instrument /contact/start-a-project; aparência da identidade) =====
-   Título centralizado, como o 03 / Contato → trilha → corpo como o dos cases: canais à esquerda (os ícones do plano no
-   ICONES.md: 16 px, traço fino, cor de apoio, 12 px até o texto) e formulário curto à direita (nome, e-mail, mensagem).
-   Campos: fundo suave e o canto do CTA; altura 48 = 12 + linha de 24 + 12. O formulário abre o e-mail de quem
-   escreve; trocar por um serviço ao publicar (processo/contexto/receitas.md). */
-.contato-cabeca{text-align:center;padding:var(--r-topo) var(--margem) 0}   /* os espaços entre os blocos vêm da régua (28/11): o topo, e o bloco até a trilha, o corpo e o rodapé */
+/* ===== 12 · Página de contato =====
+   Título no centro → trilha → corpo: os canais à esquerda (ícones de 16 px, traço fino, na cor de apoio, 12 px até o
+   texto) e o formulário curto à direita (nome, e-mail, mensagem). Campos: fundo suave e o canto de 4; altura 48 =
+   12 + linha de 24 + 12. O formulário abre o e-mail de quem escreve. */
+.contato-cabeca{text-align:center;padding:var(--r-topo) var(--margem) 0}   /* os espaços entre os blocos vêm da régua: o topo, e o bloco até a trilha, o corpo e o rodapé */
 .contato-trilha{margin-top:var(--r-bloco)}
 .contato-corpo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-top:var(--r-bloco);padding-bottom:var(--r-bloco)}
-.contato-canais{grid-column:1 / span 4;border-top:calc(1 * var(--px)) solid var(--line);padding-top:calc(16 * var(--u))}   /* o mesmo fio e ritmo das linhas dos cases */
+.contato-canais{grid-column:1 / span 4;border-top:calc(1 * var(--px)) solid var(--line);padding-top:calc(16 * var(--u))}   /* o fio em cima e 16u até o texto */
 .contato-canais h2{color:var(--muted);padding-bottom:calc(16 * var(--u));border-bottom:calc(1 * var(--px)) solid var(--line)}
 .contato-canais li{border-bottom:calc(1 * var(--px)) solid var(--line)}
-.contato-canais a{display:flex;align-items:center;gap:calc(12 * var(--px));padding-block:calc(16 * var(--u));color:var(--muted);transition:color .3s}   /* ICONES.md P3: cinza parado, tinta no hover; o ícone segue a cor do link */
+.contato-canais a{display:flex;align-items:center;gap:calc(12 * var(--px));padding-block:calc(16 * var(--u));color:var(--muted);transition:color .3s}   /* cinza parado, tinta no hover; o ícone segue a cor do link */
 .contato-canais a:hover{color:var(--ink)}
 .canal-icon{width:calc(16 * var(--px));height:calc(16 * var(--px));flex-shrink:0;stroke-width:1.25}
 .contato-form{grid-column:5 / span 6}
@@ -496,40 +262,30 @@ textarea.campo{min-height:calc(240 * var(--u));resize:vertical}
   textarea.campo{min-height:calc(240 * var(--px))}
 }
 
-/* ===== 13 · Movimento (identidade: só na entrada, uma vez; medido na Instrument) =====
-   Carregar: palavras da abertura sobem 20u e aparecem uma a uma (50 ms entre elas); depois o apoio e o CTA.
-   Rolar: rótulos de seção aparecem (0,45 s); cards, textos e palavras dos títulos sobem 20u. O que sobe leva 1 s,
-   com opacidade e posição juntas na curva expo.out da Instrument (em CSS, cubic-bezier(.16,1,.3,1)).
-   Só com JavaScript (classe .anima no <html>) e sem reduced-motion. Uma exceção, como na Instrument
-   (processo/contexto/decisoes.md): a pílula "Ver case" segue o cursor nos cases (abaixo). O carrossel, que andava
-   sozinho, saiu da home em 11/11; o código dele (main.js e .carrossel, acima) segue sem uso. */
-/* Botão Ver case (main.js; só com mouse): o comportamento de antes de 06/12, de volta a pedido do Jean ("deveria sumir o
-   scroll e colocar no centro, como era anteriormente"; "otimizar o ver case como estava otimizado antes", 06/12). Uma
-   pílula só, centrada no cursor, sobre o case inteiro (a imagem e a legenda): surge do próprio cursor, crescendo de 0 a 1
-   em 0,15 s ease-in-out (a origem no canto e o translate de −50% depois da escala deixam o centro sempre no cursor), e
-   some do mesmo jeito; na rolagem sem mexer o mouse, fica com ele. Não recebe clique. Desde 07/12, enquanto ela está na
-   tela, a seta do mouse some sobre o case e a pílula fica no lugar dela (as duas juntas, a seta caía em cima do "Ver
-   case"; a pedido do Jean); ao abrir um case, ela sai na hora, sem ir junto na troca de página nem ficar presa ao voltar.
-   A forma é a do botão da Instrument (o hover-button, um button-medium, medido em 05 e 06/12; "com tudo", "ser
-   preciso"), na unidade do site: redonda, borda transparente de 2, 4 × 12 por dentro e 6 até a seta; o rótulo dela, de
-   14/20 em caixa alta, +0,08em, 400, vai ao nível mais perto da escala (o n7, 12; princípio 2), com a linha de 20: altura
-   2 + 4 + 20 + 4 + 2 = 32, como lá. A seta → de 16 dela, fixa, traço de 1, avança 4 sobre o vão da direita, no rótulo a
-   50,2% sobre a forma (misturado, pelo Nunca). As cores, as dela: a forma na tinta e o rótulo no papel. Lá, ela fica
-   10 à direita e 20 abaixo do cursor, só sobre a imagem, que a corta, a partir de 1024, e aparece pela opacidade em 0,3 s:
-   assim ficou aqui em 06/12 (c96fa8b e e47bab5, no Git). Até 05/12, o canto de 4, o preto #000, 8 × 12, o rótulo em 500
-   e a seta ↗ de 12 (no Git). */
+/* ===== 13 · Movimento (só na entrada, uma vez) =====
+   Carregar: as palavras da abertura sobem 20u e aparecem uma a uma (50 ms entre elas); depois o apoio e o CTA.
+   Rolar: rótulos aparecem (0,45 s); cards, textos e palavras dos títulos sobem 20u. O que sobe leva 1 s, com opacidade
+   e posição juntas na curva expo.out (em CSS, cubic-bezier(.16,1,.3,1)). Só com JavaScript (classe .anima no <html>) e
+   sem reduced-motion. Uma exceção: a pílula Ver case, que segue o cursor sobre os cases (abaixo). */
+/* Pílula Ver case (main.js; só com mouse): uma só, centrada no cursor, sobre o case inteiro (a imagem e a legenda).
+   Surge do próprio cursor, crescendo de 0 a 1 em 0,15 s ease-in-out (a origem no canto e o translate de −50% depois da
+   escala deixam o centro sempre no cursor), e some do mesmo jeito; na rolagem sem mexer o mouse, fica com ele. Não
+   recebe clique. Enquanto ela está na tela, a seta do mouse some sobre o case; ao abrir um case, ela sai na hora.
+   Redonda, com a borda transparente de 2, 4 × 12 por dentro e 6 até a seta; o rótulo no n7, +0,08em, 400, com a linha
+   de 20: altura 2 + 4 + 20 + 4 + 2 = 32. A seta → de 16, traço de 1, avança 4 sobre o vão da direita, na cor do rótulo
+   a 50,2% sobre a forma, misturada e sólida. A forma na tinta e o rótulo no papel. */
 .pilula-cursor{position:fixed;left:0;top:0;z-index:1001;pointer-events:none;display:inline-flex;align-items:center;column-gap:max(calc(6 * var(--px)),calc(6 * var(--u)));padding:max(calc(4 * var(--px)),calc(4 * var(--u))) max(calc(12 * var(--px)),calc(12 * var(--u)));border:calc(2 * var(--px)) solid transparent;border-radius:999px;background:var(--ink);color:var(--paper);line-height:max(calc(20 * var(--px)),calc(20 * var(--u)));letter-spacing:.08em;white-space:nowrap;transform-origin:0 0;transform:translate(-50%,-50%);scale:0;transition:scale .15s ease-in-out}
 .pilula-cursor .arrow-icon{width:calc(16 * var(--px));height:calc(16 * var(--px));margin-right:calc(-1 * max(calc(4 * var(--px)),calc(4 * var(--u))));stroke-width:1;color:color-mix(in srgb,var(--paper) 50.2%,var(--ink))}
 .pilula-cursor.visivel{scale:1}
-.pilula-na-tela :is(a.carrossel-item,a.work-card,a.projeto){cursor:none}   /* a seta do mouse some só enquanto a pílula está na tela (main.js) */
+.pilula-na-tela a.work-card{cursor:none}   /* a seta do mouse some só enquanto a pílula está na tela (main.js) */
 @media(prefers-reduced-motion:no-preference){
   .anima [data-aparecer]{opacity:0;transition:opacity .45s ease-out}
   .anima [data-subir]{opacity:0;transform:translateY(calc(20 * var(--u)));transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
   .anima .palavra{display:inline-block;opacity:0;transform:translateY(calc(20 * var(--u)));transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 50ms)}
   .anima .visivel[data-aparecer],.anima .visivel[data-subir],.anima .visivel .palavra{opacity:1;transform:none}
-  /* apoio e CTA entram depois das palavras */
-  .anima .abertura:not(.visivel)>p,.anima .abertura:not(.visivel)>.cta{opacity:0}
-  .anima .abertura.visivel>p,.anima .abertura.visivel>.cta{animation:chegar 1s cubic-bezier(.16,1,.3,1) .45s backwards}
+  /* o apoio entra depois das palavras */
+  .anima .abertura:not(.visivel)>p{opacity:0}
+  .anima .abertura.visivel>p{animation:chegar 1s cubic-bezier(.16,1,.3,1) .45s backwards}
   @keyframes chegar{from{opacity:0;transform:translateY(calc(20 * var(--u)))}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -545,31 +301,27 @@ textarea.campo{min-height:calc(240 * var(--u));resize:vertical}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 
-/* Capas neutras: substituem somente as duas peças retiradas da exibição. */
+/* Capas textuais: o nome e a categoria no lugar da peça, nos cards do XPe e da Automação (os fundos, na seção 18) */
 .capa-textual{display:flex;flex:1;align-self:stretch;flex-direction:column;align-items:center;justify-content:center;gap:calc(16 * var(--u));width:100%;padding:calc(24 * var(--u));text-align:center;background:var(--soft);color:var(--ink)}
-.works-list>.work-card:nth-child(4n+2) .capa-textual{padding-top:calc(96 * var(--u))}
-@media(max-width:767px){.works-list>.work-card:nth-child(4n+2) .capa-textual{padding-top:calc(24 * var(--px))}}
 
-/* ===== 14 · O layout de 07/11 (a imagem enviada pelo Jean, aplicada por inteiro) =====
-   Logo "Jean Andrade" em sans; na home, títulos em Inter Tight (sem a serifa), CTAs escuros, Projetos em quebra-cabeça
-   com artes em lilás e a chamada final à esquerda; rodapé com marca e Contato. A serifa fica só nas artes. */
+/* ===== 14 · A família dos títulos, a abertura da home e as artes dos cards =====
+   A logo e os títulos em Inter Tight; a Newsreader fica nas artes, nas capas, na identificação da abertura e na ênfase.
+   As cores das artes (o lilás e o roxo) ficam só nas artes, nunca no texto nem nos botões. */
 :root{--lilas-fundo:#ece3fb;--lilas:#d5c2f3;--lilas-forte:#c3a8ee;--roxo:#6a4bb8;--roxo-escuro:#2b2340;--creme:#f3ece5;--roxo-arte:#74439e;--preto-arte:#241c2a;--lilas-arte:#ead9f6;--lilas-circulo:#ccb4e1}
-.logo span{font-family:var(--sans);font-weight:400;font-size:var(--n4);letter-spacing:-.035em;text-transform:none}   /* 400 desde 13/11: no peso 500 a logo brigava com a hierarquia */
+.logo span{font-family:var(--sans);font-weight:400;font-size:var(--n4);letter-spacing:-.035em;text-transform:none}   /* a logo: Inter Tight, 400, no n4 */
 
-.home .t-display,.home .t-titulo-1{font-family:var(--sans);font-weight:400}
-.home .t-display{letter-spacing:-.05em;line-height:var(--entrelinha-titulo)}   /* entrelinha aberta a pedido do Jean (13/11), igual em todos os títulos grandes */
-.home .t-titulo-1{letter-spacing:-.04em}
-.abertura{padding-top:var(--r-topo)}   /* os espaços da abertura vêm da régua (28/11): o topo, como nos projetos e no contato; a identificação junto da frase; o apoio perto das ações */
-.abertura-apoio,.case-cabeca > p{font-size:var(--n6)}
-.projetos-rotulo{font-weight:600;letter-spacing:.16em}   /* a voz dos rótulos da home (n7, peso 600, +16%) */
-.abertura-sobre{font-family:var(--serif);font-weight:400;font-size:var(--n4);line-height:1;letter-spacing:-.02em}   /* a identificação como a arte Forma & função: a serifa das artes, no n4, com "Brand" na tinta */
+.home .t-display{font-family:var(--sans);font-weight:400}
+.home .t-display{letter-spacing:-.05em;line-height:var(--entrelinha-titulo)}   /* a entrelinha dos títulos grandes */
+.abertura{padding-top:var(--r-topo)}   /* os espaços da abertura vêm da régua: o topo, como nos projetos e no contato; a identificação junto da frase; o apoio perto das ações */
+.abertura-apoio{font-size:var(--n6)}
+.abertura-sobre{font-family:var(--serif);font-weight:400;font-size:var(--n4);line-height:1;letter-spacing:-.02em}   /* a identificação: Newsreader, no n4 */
 .abertura-sobre i{color:inherit}   /* Designer mantém o itálico; identificação inteira em preto */
 .abertura .abertura-sobre{margin:0 0 var(--r-junto);max-width:none;color:var(--botao-escuro)}   /* sem o limite de 26ch do celular: o rótulo fica no centro */
 .abertura h1{font-size:calc(var(--n2) * 1.1424 + calc(3.4 * var(--px)) + var(--titulo-incremento));max-width:calc(1100 * var(--u));margin-inline:auto}
 .abertura .cta{margin-top:calc(48 * var(--u))}
 .abertura .abertura-apoio{margin-top:var(--r-perto);color:var(--muted)}
 
-/* As artes da home (Conexões e o traço) dentro dos cards de 01 / Trabalhos; os fios e o lilás servem às capas e aos painéis */
+/* As artes dos cards (a Conexões); os fios e o lilás servem às capas e aos painéis */
 .projeto-arte{position:relative;container-type:size;border-radius:var(--raio);overflow:hidden}
 .projeto-arte svg{position:absolute;inset:0;width:100%;height:100%}
 .projeto-arte path:not(.lilas){fill:none;stroke-width:1.25;vector-effect:non-scaling-stroke}
@@ -579,81 +331,30 @@ textarea.campo{min-height:calc(240 * var(--u));resize:vertical}
 .fio-escuro{stroke:var(--roxo-escuro)}
 .lilas{fill:var(--lilas)}
 .lilas-forte{fill:var(--lilas-forte)}
-.lilas-circulo{fill:var(--lilas-circulo)}
 .arte-texto{position:absolute;font-family:var(--serif);font-optical-sizing:auto;letter-spacing:-.03em;line-height:.98}
 .arte-conexoes{aspect-ratio:1 / 1;background:var(--lilas-arte)}
 .arte-conexoes .arte-texto{left:10.4cqw;top:25.9cqw;font-size:19.6cqw;line-height:1;letter-spacing:.02em;color:var(--ink)}
-.arte-traco{aspect-ratio:704 / 329;background:var(--lilas-arte)}
-.work-media.arte-conexoes .arte-texto{left:10.4cqmin;top:25.9cqmin;font-size:19.6cqmin}   /* em 01 / Trabalhos o card é 845:528: a frase segue o lado menor, como no molde quadrado */
+.work-media.arte-conexoes .arte-texto{left:10.4cqmin;top:25.9cqmin;font-size:19.6cqmin}   /* a frase segue o lado menor do card, como no molde quadrado */
 
-.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* título só para leitor de tela: os grupos já se anunciam pelos rótulos */
-/* A onda da arte do traço (o topo sobe de 19,15% da altura, à esquerda, até o alto, à direita); sem shape(), em polygon */
-.arte-traco{clip-path:polygon(0 19.15%,24.1% 19.15%,39.8% 16.2%,54.5% 10%,68.2% 3%,81.8% 0,90% 0,96% 2.5%,100% 11.55%,100% 100%,0 100%)}
-@supports (clip-path:shape(from 0 0,line to 0 0)){
-  .arte-traco{clip-path:shape(from 0 calc(19.15% + var(--raio)),arc to var(--raio) 19.15% of var(--raio) cw,
-    hline to 24.1%,curve to 81.8% 0 with 46.9% 19.15% / 61% 0,
-    hline to 86.4%,curve to 100% 11.55% with 93.75% 0 / 100% 3.6%,
-    vline to calc(100% - var(--raio)),arc to calc(100% - var(--raio)) 100% of var(--raio) cw,
-    hline to var(--raio),arc to 0 calc(100% - var(--raio)) of var(--raio) cw,close)}
-}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* texto só para leitor de tela */
 
-/* Sem uso nas páginas desde 28/11 (o fim é a seção 26); fica para os estudos no disco. Convite final (V3, escolhida pelo Jean em 16/11, dos modelos C e F dele): já no preto do rodapé, que continua sem corte,
-   com um fio entre os dois; rótulo, frase em serifa com "juntos?" em itálico lilás, um apoio e o CTA claro numa fileira;
-   à direita, os arcos da arte Estudo visual em fio lilás, parados (somem no celular, onde passariam sobre a frase). */
-.chamada{position:relative;overflow:hidden;background:var(--inverse);color:var(--inverse-ink);margin-top:calc(160 * var(--u));padding-top:calc(80 * var(--u))}
-.chamada-arcos{position:absolute;top:calc(88 * var(--u));right:0;width:calc(480 * var(--u));height:auto;fill:none;stroke:var(--lilas);stroke-width:1;pointer-events:none}
-.chamada-arcos path{vector-effect:non-scaling-stroke}
-.chamada-bloco{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:end;padding-bottom:calc(96 * var(--u));border-bottom:calc(1 * var(--px)) solid var(--inverse-line)}
-.chamada-rotulo{grid-column:1 / -1;color:var(--inverse-muted)}
-.chamada-titulo{grid-column:1 / -1;margin-top:calc(40 * var(--u));font-family:var(--serif);font-weight:400;font-size:var(--n2);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.chamada-titulo em{display:block;font-style:italic;color:var(--lilas)}
-.chamada-apoio{margin-top:calc(56 * var(--u));color:var(--inverse-link);max-width:40ch}
-.chamada-apoio{grid-column:1 / span 4}
-.chamada .cta{grid-column:9 / -1;justify-self:end;margin-top:calc(56 * var(--u));background:var(--inverse-ink);color:var(--inverse)}
-.chamada .cta:is(:hover,:focus-visible){background:var(--botao-hover);color:var(--botao-escuro)}
-.chamada a:focus-visible{outline-color:#fff}
-@media(max-width:1023px){
-  .chamada-arcos{top:calc(440 * var(--u));width:calc(420 * var(--u))}
-  .chamada-apoio{grid-column:1 / -1;max-width:48ch}
-  .chamada .cta{grid-column:1 / -1;justify-self:start;margin-top:calc(40 * var(--u))}
-}
-
-/* Sem uso nas páginas desde 28/11, fora .rodape-col (a seção 26 usa as colunas); fica para os estudos no disco. Rodapé (o do Figma, 19/11): marca e assinatura (6 colunas) e Contato (3, à direita); embaixo, só o ano, 24u abaixo da marca e sem fio; 64u em cima e embaixo (48px no celular). A Navegação saiu em 16/11 e o Voltar ao topo em 19/11, a pedido do Jean */
-.rodape-topo{align-items:start;padding-bottom:0}
-.rodape-topo>.rodape-marca{grid-column:1 / span 6}
-.rodape-topo>.rodape-col:last-child{grid-column:10 / span 3}
-.rodape-logo{font-weight:400;font-size:var(--n4);line-height:1.1;letter-spacing:-.035em;margin-bottom:calc(16 * var(--u))}
-.rodape-marca p+p{color:var(--inverse-link)}
+/* As colunas de links do rodapé (seção 26) */
 .rodape-col h2{color:var(--inverse-ink);font-weight:600;letter-spacing:.16em;margin-bottom:calc(24 * var(--u))}
 .rodape-col a{display:flex;align-items:center;gap:calc(6 * var(--px));width:fit-content;color:var(--inverse-link);margin-bottom:calc(8 * var(--u))}
 .rodape-col a:last-child{margin-bottom:0}
-.rodape-base{font-size:var(--n7);text-transform:none;letter-spacing:0;color:var(--inverse-link)}
 
 @media(max-width:767px){
   .abertura .cta{margin-top:calc(32 * var(--px))}
-  .chamada{margin-top:calc(96 * var(--px));padding-top:calc(64 * var(--px))}
-  .chamada-arcos{display:none}
-  .chamada-titulo{margin-top:calc(32 * var(--px));white-space:normal}
-  .chamada-apoio{margin-top:calc(40 * var(--px))}
-  .chamada .cta{margin-top:calc(32 * var(--px))}
-  .chamada-bloco{padding-bottom:calc(64 * var(--px))}
-  .rodape-topo{grid-template-columns:1fr 1fr;row-gap:calc(40 * var(--px))}
-  .rodape-topo>.rodape-marca{grid-column:1 / -1}
-  .rodape-topo>.rodape-col:last-child{grid-column:auto}
-  .rodape-base{flex-direction:row}
 }
-/* Títulos em sans em todas as páginas (o layout de 07/11); a serifa fica só nas artes e nas capas */
-.t-display,.t-titulo-1,.t-titulo-2,.t-titulo-3,.t-nome{font-family:var(--sans)}
+/* Títulos em Inter Tight em todas as páginas; a serifa fica nas artes e nas capas */
+.t-display,.t-titulo-2,.t-nome{font-family:var(--sans)}
 .capa-textual .t-nome{font-family:var(--serif)}
 .t-display{letter-spacing:-.05em;line-height:var(--entrelinha-titulo)}
-.case-cabeca .t-display{font-size:calc(var(--n2) + var(--titulo-incremento));letter-spacing:-.04em;line-height:var(--entrelinha-titulo)}
-@media(max-width:767px){.case-cabeca .t-display{font-size:calc(var(--n1) + var(--titulo-incremento))}}
 .t-nome{letter-spacing:-.02em}
-.proximo-cards{align-items:end}   /* nos cases, as artes de Projetos na proporção delas, alinhadas pela base com o card do outro case */
 
-/* ===== 15 · Páginas dos projetos conceituais (o modelo dos cases da Instrument, com painéis) =====
-   O painel grande (1,5 : 1, como a mídia do case da Instrument), depois a galeria: dois painéis 4:5 lado a lado e um
-   inteiro 2:1 embaixo. Painéis em HTML e SVG, só com as duas fontes; cada SVG na proporção do próprio painel. */
+/* ===== 15 · Painéis dos projetos conceituais =====
+   O painel grande (3:2), o largo (2:1) e os cartazes (4:5), em HTML e SVG, só com as duas fontes; cada SVG na
+   proporção do próprio painel. */
 .painel{position:relative;container-type:size;border-radius:var(--raio);overflow:hidden;color:var(--ink)}
 .painel svg{position:absolute;inset:0;width:100%;height:100%}
 .painel path:not(.lilas):not(.lilas-forte){fill:none;stroke-width:1.25;vector-effect:non-scaling-stroke}
@@ -670,15 +371,11 @@ textarea.campo{min-height:calc(240 * var(--u));resize:vertical}
 .painel-cores b{font-weight:400}
 .painel-serie{display:flex;align-items:center;justify-content:center;gap:calc(48 * var(--u))}
 .painel-serie>span:not(.painel-rotulo){width:20cqw;aspect-ratio:4 / 5;border-radius:var(--raio);padding:calc(16 * var(--u));font-family:var(--serif);font-size:max(12px,4.5cqw);line-height:1;letter-spacing:-.03em}
-.paineis{margin-top:calc(96 * var(--u))}
-.paineis-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(32 * var(--u))}
 .painel-metade{aspect-ratio:4 / 5}
 .painel-largo{grid-column:1 / -1;aspect-ratio:2}
 
 @media(max-width:767px){
   .painel-heroi{aspect-ratio:1.5}
-  .paineis{margin-top:calc(64 * var(--px))}
-  .paineis-grade{grid-template-columns:1fr;gap:calc(16 * var(--px))}
   .painel-largo{grid-column:auto}
   .painel-rotulo,.painel-rodape{left:calc(16 * var(--px))}
   .painel-rodape{right:calc(16 * var(--px))}
@@ -686,24 +383,13 @@ textarea.campo{min-height:calc(240 * var(--u));resize:vertical}
   .painel-metade .painel-rotulo{top:calc(16 * var(--px))}
   .painel-cores>span{padding:calc(16 * var(--px))}
 }
-/* Nos cases, a chamada vem logo depois do Próximo projeto: o espaço entre eles é só o da chamada (120u) */
-.case-proximo:has(+ .chamada){padding-bottom:0}
 
-/* ===== 17 · Encaixes (as formas das imagens do Jean de 07/11): fora do site desde 08/12 =====
-   O degrau reto num canto de cima (encaixe-esq e encaixe-dir) saiu dos cards da home em 07/12 e dos cartazes dos estudos
-   em 08/12, a pedido do Jean ("só a 2ª e a 3ª"): o cartaz aparece inteiro, em 4:5, com o canto do CTA, como as capas e
-   os cards. As regras ficam no Git, em 92cc5a1. */
-/* o contorno do foco não aparece com o clip-path: no foco pelo teclado, o botão do nome ganha o contorno */
-.frente:focus-visible{outline:none}
-.frente:focus-visible .frente-nome{outline:calc(2 * var(--px)) solid var(--ink);outline-offset:calc(2 * var(--px))}
 /* fios em qualquer forma do SVG (caminho ou círculo): sem preenchimento, traço fino que não escala */
 .fio-roxo,.fio-claro,.fio-escuro{fill:none;stroke-width:1.25;vector-effect:non-scaling-stroke}
 
-/* ===== 18 · Capas dos cases na família das artes (pedido do Jean em 07/11: "expor mais", "mais brilhantes",
-   "bem mais semelhante ao que tinha construído") =====
-   A capa cinza vira uma capa no mesmo jeito das artes de Projetos: XPe como a de Direção de arte (roxo escuro, fios
-   claros e o lilás no canto) e Automação como a de Comunicação (lilás claro, fios escuros e o círculo lilás), com o nome
-   em serifa e a categoria. Círculos e fios são fundo (não passam da borda). Projetos fica como estava. */
+/* ===== 18 · Capas dos cases na família das artes =====
+   XPe no roxo escuro, com fios claros e o lilás no canto; Automação no lilás claro, com fios escuros e o círculo lilás;
+   o nome em serifa e a categoria. Círculos e fios são fundo (não passam da borda). */
 .capa-xpe{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 78C28 70 46 40 70 30S96 22 100 14' fill='none' stroke='%23F4F2ED' stroke-width='1.25' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M18 100C30 70 60 58 100 60' fill='none' stroke='%23F4F2ED' stroke-width='1.25' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,radial-gradient(circle at 100% 100%,var(--lilas) 0 34%,transparent calc(34% + calc(1 * var(--px)))),var(--roxo-escuro);color:#f4f2ed}
 .capa-auto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 84C30 80 52 62 100 58' fill='none' stroke='%232B2340' stroke-width='1.25' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M100 8H76C62 8 62 30 76 30H100' fill='none' stroke='%232B2340' stroke-width='1.25' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,radial-gradient(circle at 0 0,var(--lilas-forte) 0 26%,transparent calc(26% + calc(1 * var(--px)))),var(--lilas-fundo);color:var(--ink)}
 .capa-xpe .t-legenda{color:#e3dcf2}
@@ -711,113 +397,24 @@ textarea.campo{min-height:calc(240 * var(--u));resize:vertical}
 .capa-xpe .t-nome,.capa-auto .t-nome{font-family:var(--serif);font-size:var(--n4);line-height:1.02}
 .tem-capa-viva{padding:0!important;background:none}
 .case-peca-midia .capa-xpe .t-nome,.case-peca-midia .capa-auto .t-nome{font-size:var(--n2)}
-.frente:has(.capa-xpe){background:var(--roxo-escuro)}
-.frente:has(.capa-auto){background:var(--lilas-fundo)}
-.frente:has(.capa-xpe) .frente-num{color:#f4f2ed}   /* o número claro sobre o roxo escuro */
 
-/* ===== 20 · Card com moldura (13/11: a referência do Jean, no fim das páginas de projeto) =====
-   Moldura de fio com o raio concêntrico ao da mídia (raio + 12), 12 de respiro, mídia 4:3, nome e frase. Em Próximo projeto,
-   os três projetos seguintes numa grade de três (uma coluna no celular). No hover, a moldura vai à tinta. */
-.proximo-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao)}
-.card-moldura{border:calc(1 * var(--px)) solid var(--line);border-radius:calc(var(--raio) + 12 * var(--u));padding:calc(12 * var(--u));background:var(--paper);transition:border-color .3s}
-a.card-moldura:hover{border-color:var(--ink)}
-.card-moldura .work-media{aspect-ratio:4 / 3}
-.card-moldura .work-caption{margin-top:calc(16 * var(--u));padding:0 calc(12 * var(--u)) calc(12 * var(--u))}
-@media(max-width:767px){
-  .proximo-grade{grid-template-columns:minmax(0,1fr);gap:calc(24 * var(--px))}
-  .card-moldura{border-radius:calc(var(--raio) + 12 * var(--px));padding:calc(12 * var(--px))}
-  .card-moldura .work-caption{margin-top:calc(16 * var(--px));padding:0 calc(12 * var(--px)) calc(12 * var(--px))}
-}
+/* ===== 21 · O recorte dos cards, a frase da home e a seta do CTA ===== */
 
-/* Vitrine (13/11, "uma cópia bem semelhante" da referência): na mídia do card com moldura, o nome grande em cima e a página do
-   projeto numa janela inclinada, com duas camadas atrás, saindo pela direita e por baixo. Cores só da família das artes;
-   as medidas vão em cqw, a largura do card. A arte dentro da janela fica inteira. */
-.vitrine{position:relative;display:block;container-type:size;background:var(--v-fundo);color:var(--v-tinta)}
-.vitrine-nome{position:absolute;left:7cqw;top:6.5cqw;font-family:var(--serif);font-optical-sizing:auto;font-size:9.5cqw;line-height:.98;letter-spacing:-.03em}
-.vitrine-pilha{position:absolute;left:10cqw;top:33cqw;width:96cqw;height:60cqw;rotate:-4deg;transform-origin:0 0;transition:rotate .5s cubic-bezier(.16,1,.3,1),translate .5s cubic-bezier(.16,1,.3,1)}
-.vitrine-pilha::before,.vitrine-pilha::after{content:"";position:absolute;inset:0;border-radius:2.6cqw}
-.vitrine-pilha::before{background:var(--v-camada-2);translate:-5cqw -5cqw;rotate:-3deg}
-.vitrine-pilha::after{background:var(--v-camada-1);translate:-2.5cqw -2.5cqw;rotate:-1.5deg}
-.vitrine-janela{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;border-radius:2.6cqw;overflow:hidden;background:var(--paper)}
-.vitrine-barra{flex:none;display:flex;align-items:center;gap:1.4cqw;height:7cqw;padding:0 3cqw;background:var(--paper);color:var(--ink)}
-.vitrine-barra b{margin-right:auto;width:16cqw;height:1.6cqw;border-radius:1cqw;background:var(--ink)}   /* a logo como forma: texto aqui ficaria abaixo de 12 px */
-.vitrine-barra i{width:5cqw;height:1.6cqw;border-radius:1cqw;background:var(--soft)}
-.vitrine-barra i:last-child{width:8cqw;background:var(--ink)}
-.vitrine-janela>:not(.vitrine-barra){flex:1;width:100%;min-height:0;aspect-ratio:auto;border-radius:0}
-.vitrine .capa-textual{padding:2cqw}
-.vitrine .capa-textual .t-nome{font-size:7cqw}
-.vitrine .arte-conexoes .arte-texto{left:10.4cqmin;top:22cqmin;font-size:19.6cqmin}
-@media(min-width:768px) and (max-width:1023px){.vitrine .arte-ux>.t-rotulo:last-child{display:none}}   /* no tablet a janela é pequena: sem a assinatura, a Janela cabe inteira */
-a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
-@media(prefers-reduced-motion:reduce){.vitrine-pilha{transition:none}}
-.vitrine-xpe{--v-fundo:var(--roxo-escuro);--v-tinta:#f4f2ed;--v-camada-1:var(--roxo);--v-camada-2:var(--lilas-forte)}
-.vitrine-auto{--v-fundo:var(--lilas-fundo);--v-tinta:var(--ink);--v-camada-1:var(--lilas-forte);--v-camada-2:var(--lilas)}
-.vitrine-sistemas{--v-fundo:var(--creme);--v-tinta:var(--ink);--v-camada-1:var(--lilas-circulo);--v-camada-2:var(--lilas-arte)}
-.vitrine-direcao{--v-fundo:var(--preto-arte);--v-tinta:#f4f2ed;--v-camada-1:var(--roxo-arte);--v-camada-2:var(--lilas-circulo)}
-.vitrine-comunicacao{--v-fundo:var(--roxo-arte);--v-tinta:#f4f2ed;--v-camada-1:var(--lilas-circulo);--v-camada-2:var(--lilas)}
-
-/* ===== 21 · Grade de trabalhos (14/11): a da Instrument, o mais fiel possível (medida em 13/11/2026, a 1536,
-   em /work/brand/grid, na home e no fim de /work/pagerduty; processo/contexto/referencia.md).
-   Na home (01 / Trabalhos) e no fim dos cinco projetos. Fontes e cores continuam as da identidade. ===== */
-
-/* A grade: cards quadrados iguais; 1 coluna, 2 a partir de 640, 3 a partir de 1024.
-   64u entre colunas (16/11, pedido do Jean; passou por 80u e ele pediu menos; 40u antes); 80u entre fileiras, 128u a partir de 1024 (16/11, o Jean pediu mais de cima para baixo). */
-.grade{display:grid;grid-template-columns:minmax(0,1fr);column-gap:calc(64 * var(--u));row-gap:calc(80 * var(--u))}
-@media(min-width:640px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1024px){.grade{row-gap:calc(128 * var(--u))}}   /* 16/11, pedido do Jean: mais de cima para baixo (80u desde 14/11; 64u e 48u antes, os da Instrument) */
-@media(min-width:1024px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}   /* 14/11, pedido do Jean: cards maiores, fileira de 3 (lá, 4 a partir de 1440) */
-
-/* Vão entre colunas de 24u para 40u (15/11, pedido do Jean: cases bem mais separados).
-   Zoom do hover de 1,08 → 1, escolhido em 14/11. */
-/* As camadas dela: o item (apaga) > o card > o recorte (o canto do CTA, corta a arte) > a arte (assenta) */
-.grade-item{display:block;min-width:0}
-.grade .work-card{display:block;min-width:0;margin:0;align-self:auto}
+/* as camadas do card: o card > o recorte (o canto de 4, que corta a arte) > a arte */
 .work-recorte{position:relative;aspect-ratio:1 / 1;border-radius:var(--raio);overflow:hidden;transform:translateZ(0);margin-bottom:calc(16 * var(--u))}
-.grade .work-media{width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:scale(1.08);transition:transform .25s}
 
-/* O texto: nome a 16u da arte, tags a 8u do nome, 24u livres à direita; sem descrição */
-.grade .work-caption{margin-top:0;padding-right:calc(24 * var(--u))}
-.grade .work-caption .t-nome{font-size:max(16px,calc(19 * var(--u)));line-height:calc(24 / 19);letter-spacing:.005em;margin-bottom:calc(8 * var(--u))}
-.grade .work-tags{margin-top:0;gap:calc(8 * var(--u));color:var(--muted)}
-@media(max-width:639px){.grade .work-tags{display:none}}
-.grade a.work-card:hover .t-nome{text-decoration:none}
-
-/* O hover da home dela, igual: os outros cards vão a 50% e o do mouse fica inteiro (opacidade em 0,25 s, ease);
-   a arte do card sai de 1,05 e assenta em 1 (transform em 0,25 s, ease). Com reduced-motion, nada disso. */
-@media(prefers-reduced-motion:no-preference){
-  .grade .grade-item{transition:opacity .25s ease}
-  .grade:hover .grade-item{opacity:.5}
-  .grade .grade-item:hover{opacity:1}
-  .grade .work-card:hover .work-media{transform:scale(1)}
-}
-
-/* Distâncias até a grade: na home, 32u do rótulo (lá, 32,5); no fim do case, 104u (lá, 111 px a 1536) */
-.trabalhos .secao-rotulo{margin-bottom:calc(32 * var(--u))}
-.case-proximo .secao-rotulo{margin-bottom:calc(104 * var(--u))}
-@media(max-width:767px){.case-proximo .secao-rotulo{margin-bottom:calc(48 * var(--px))}}
-
-/* Estudo visual no quadrado da grade, como os outros (14/11, pedido do Jean): sem o recorte em onda, ficam o lilás e os traços */
-.grade .arte-traco{clip-path:none}
-
-/* A frase da home levemente maior (14/11, pedido do Jean): +4 px escalados, a partir de 768
-   (no celular ela quebraria em três linhas, como em 13/11) */
+/* a frase da home, do tablet para cima, 4 px escalados maior (no celular, ela quebraria em três linhas) */
 @media(min-width:768px){.abertura h1{font-size:calc(var(--n2) * 1.1424 + calc(7.4 * var(--px)) + var(--titulo-incremento))}}
 
-/* Seta dos CTAs com mais força (14/11, pedido do Jean): de 1,25 para 1,5, o traço Regular da biblioteca de ícones (ICONES.md).
-   A seta do Contato do cabeçalho saiu em 05/12, com os botões idênticos aos da Instrument, que não têm ícone (no Git) */
+/* a seta dos CTAs no traço de 1,5 */
 .cta .arrow-icon{stroke-width:1.5}
 
-/* ===== 22 · Camada calma (20/11; no site desde 22/11) =====
-   Do estudo base-fluida (no Git), a pedido do Jean ("mais cleans", "facilite a leitura", "na navegação", "algo mais
-   tranquilo"): a navegação em texto, sublinhada no hover (até 05/12; desde então, os botões do cabeçalho na estrutura da
-   Instrument, na seção 3; no celular, o Menu segue em texto, como o dela); os rótulos sem caixa alta, sem número e sem fio;
-   as tags pequenas, em cinza, sem caixinha. Nas 7 páginas, pela classe "calma" no <body>. Regra da conversão das
-   referências: o px medido a 1440 vira o mesmo número em u; o tipo vai ao nível mais próximo da escala de 7 e o espaço ao
-   múltiplo de 8 mais próximo. O que a identidade decide vence a referência (margem, grade de 12, raio, peso 400, cinza sólido). */
-/* Rótulos em texto corrido: "Contato" do convite e do rodapé, sem caixa alta e sem número */
-.calma .chamada-rotulo{font-size:var(--n6)}
+/* ===== 22 · Camada calma =====
+   Pela classe "calma" no <body>, em todas as páginas: os rótulos sem caixa alta, sem número e sem fio; as tags pequenas,
+   em cinza, sem caixinha; no celular, o Menu em texto. Nos cases, desde 13/12, as partes numeradas e o sumário (seção 28). */
+/* o rótulo das colunas do rodapé em texto corrido, sem caixa alta */
 .calma .rodape-col h2{font-size:var(--n6);font-weight:400;letter-spacing:0}
-/* Rótulo pequeno de seção (Related Case Studies, na Instrument: 12 px, na tinta), sem caixa alta */
+/* rótulo pequeno de seção, na tinta, sem caixa alta */
 .calma-rotulo{font-size:var(--n7);line-height:calc(16 / 12);color:var(--ink)}
 /* Tags pequenas, sem caixa alta */
 .calma-tags{display:flex;flex-wrap:wrap;gap:calc(4 * var(--u)) calc(12 * var(--u));font-size:var(--n7);line-height:1.5;color:var(--muted)}
@@ -830,13 +427,11 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .ficha h3{font-size:var(--n7);line-height:calc(16 / 12);color:var(--muted)}
 .ficha ul{display:grid;row-gap:calc(8 * var(--u))}
 .ficha li{font-size:var(--n6);line-height:calc(24 / 17)}
-/* Lista de projetos (a base da home e do Próximo projeto): o recorte e o zoom da grade (seção 21, 1,08 → 1 no hover), em
-   qualquer proporção; no hover, os outros cases ficam inteiros (na home desde 23/11; no Próximo projeto desde 25/11, com a
-   lista da home; antes, a 50%). Da imagem à legenda, 24u (Instrument, 23 px); entre as linhas da legenda, 8u; até as tags, 16u. */
+/* Lista de projetos (a base da home e do Próximo projeto): o recorte (seção 21) e o zoom de 1,08, que assenta em 1 no
+   hover; os outros cards ficam inteiros. Da imagem à legenda, 24u; entre as linhas da legenda, 8u; até as tags, 16u. */
 .mlista .work-card{display:block;min-width:0}
 .mlista .work-recorte{aspect-ratio:3 / 2;margin-bottom:calc(24 * var(--u))}
 .mlista .work-media{width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:scale(1.08);transition:transform .25s}
-.mlista .arte-traco{clip-path:none}
 /* O zoom de 1,08 corta 4% de cada lado do recorte; nos cards menores ou mais baixos, o corte levava o rótulo das artes ao
    canto. A margem das artes compensa o zoom inteiro: parada, a arte mostra a margem do próprio desenho (--arte-m). */
 .mlista .arte>*{margin-inline:calc((var(--arte-m) + 4cqw) / 1.08)}
@@ -860,49 +455,41 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
   .ficha ul{row-gap:calc(8 * var(--px))}
 }
 
-/* ===== 23 · Modelo 1 na home (20 e 21/11; no site desde 22/11; a lista em pares iguais desde 07/12) =====
-   A home da Instrument (a frase no centro; lá, 200 px do botão aos cards; aqui, desde 28/11, o topo da régua) e a lista da
-   Further (/work, medida em 22/11), só os pares: todos os cases em pares iguais, de 6 + 6, em 16:9 (lá, 688 × 389), o vão
-   da grade entre eles e 96u entre as fileiras (lá, 96), na ordem de sempre; com número ímpar, o último fica sozinho, à
-   esquerda, na última fileira. É a O do estudo cards, a regra para a lista crescer (07/12: "bem iguais", "vamos tirar os
-   últimos longos", "É esse"). Com os toques que o Jean escolheu: a 6A (a frase em duas vozes) e a 6D (a ideia de cada
-   projeto primeiro). De 23/11 a 06/12, o XPe numa faixa (1392:691, depois 15:4) e, embaixo, pares de 7 + 5, trocando de
-   lado, com o desnível e o degrau no menor (no Git, em cc79710). A mesma lista fecha os 5 projetos, no Próximo projeto
-   (seção 24). No hover, os outros cases ficam inteiros (seção 22). Pela classe "m1" no <body>. */
+/* ===== 23 · A home: a lista de projetos =====
+   Todos os projetos em pares iguais, de 6 + 6, em 16:9, com o vão da grade entre eles e o bloco da régua entre as
+   fileiras, na ordem da home; com número ímpar, o último fica sozinho, à esquerda, na última fileira. A mesma lista
+   fecha as páginas de projeto, no Próximo projeto (seção 24). No hover, os outros cards ficam inteiros (seção 22).
+   Pela classe "m1" no <body>. */
 .m1-lista{margin-top:var(--r-topo);display:grid;row-gap:var(--r-bloco)}
 .m1-fileira{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start}
 .m1-fileira>.slot-par{grid-column:span 6}
 .m1-lista .work-frase{font-size:var(--n5);line-height:1.2;letter-spacing:-.01em}
-/* 6A: a frase da marca em duas vozes, "Ideias que conectam" na Inter Tight e "pessoas e marcas." na Newsreader itálica, com
-   o mesmo tamanho aparente (a serifa 6% maior, para a altura do x bater). O tamanho e as duas linhas continuam os de antes. */
-.m1 .abertura h1 em,.fim-frase em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.06em;letter-spacing:-.035em;font-optical-sizing:auto}   /* a mesma ênfase na frase final (28/11) */
+/* A frase da marca em duas vozes: "Ideias que conectam" na Inter Tight e "pessoas e marcas." na Newsreader itálica,
+   com o mesmo tamanho aparente (a serifa 6% maior, para a altura do x bater). */
+.m1 .abertura h1 em,.fim-frase em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.06em;letter-spacing:-.035em;font-optical-sizing:auto}   /* a mesma ênfase na frase final */
 /* A ação, abaixo da frase no espaço do botão da régua (32u), no centro: o Vamos conversar, no CTA (seção 2). */
 .abertura-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--vao);margin-top:var(--r-botao)}
 .abertura .abertura-acoes .cta{margin-top:0}
 @media(prefers-reduced-motion:no-preference){
-  /* a ação entra depois das palavras, como o CTA (seção 13) */
+  /* as ações entram depois das palavras, como o apoio (seção 13) */
   .anima .abertura:not(.visivel)>.abertura-acoes{opacity:0}
   .anima .abertura.visivel>.abertura-acoes{animation:chegar 1s cubic-bezier(.16,1,.3,1) .45s backwards}
 }
-/* 6D: a ideia de cada projeto vem primeiro, como o título do trabalho (n5, na tinta), e embaixo, menores, o nome (n6, em
+/* A ideia de cada projeto vem primeiro, como o título do trabalho (n5, na tinta), e embaixo, menores, o nome (n6, em
    cinza) e as tags. No HTML a ordem continua nome, ideia, tags: o leitor de tela e o nome do link começam pelo projeto.
    24u da imagem à ideia, 8u até o nome, 16u até as tags (no celular, 40, 8 e 24 px). */
 .m1 .m1-lista .work-caption{display:flex;flex-direction:column}
 .m1 .m1-lista .work-frase{order:-1;margin-top:0}
 .m1 .m1-lista .work-caption .t-nome:has(+ .work-frase){margin-top:calc(8 * var(--u));color:var(--muted)}
-/* Os pares em 16:9 e a capa textual em n3, a do par maior de antes, igual nos dois (a C e a O do estudo cards). A frase da
-   Conexões fica no lugar dela no molde, com o zoom parado de 1,08 compensado.
-   As molduras ficam na grade, com a margem, como o rótulo em cima e o resto da página: uma regra só (25/11, o Jean, na
-   Automação a 80u: "preciso do espaçamento correto nessa parte aq", "isso no geralzão mesmo"). Antes, no mesmo dia, a do
-   primeiro e a do último card de cada fileira iam até a borda da tela, com o texto das artes na margem desse lado (os
-   cases de ponta a ponta da 8C; no Git, em cce796c). No celular, todos quadrados, numa coluna, com a margem. */
+/* Do tablet para cima, os pares em 16:9 e a capa textual em n3; a frase da Conexões fica no lugar dela no molde, com o
+   zoom parado de 1,08 compensado. As molduras ficam na grade, com a margem. */
 @media(min-width:768px){
   .m1 .m1-lista .slot-par .work-recorte{aspect-ratio:16 / 9}
   .m1-lista .slot-par .capa-textual .t-nome{font-size:var(--n3)}
   .m1 .m1-lista .work-media.arte-conexoes .arte-texto{left:calc((10.4cqmin + 4cqw) / 1.08);top:calc((25.9cqmin + 4cqh) / 1.08)}
 }
-/* Celular (instrument.com/work a 390): uma coluna de cards em 1:1; a legenda 40 px abaixo da imagem, a ideia em n4, as
-   tags 24 px abaixo e o bloco da régua (48 px) até o próximo card; as duas ações uma embaixo da outra, 16 px entre elas */
+/* Celular: uma coluna de cards em 1:1; a legenda 40 px abaixo da imagem, a ideia em n4, as tags 24 px abaixo e o bloco
+   da régua (48 px) até o próximo card; as duas ações uma embaixo da outra, 16 px entre elas */
 @media(max-width:767px){
   .m1-fileira{grid-template-columns:minmax(0,1fr);row-gap:var(--r-bloco)}
   .m1-fileira>.slot-par{grid-column:1 / -1}
@@ -914,18 +501,10 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
   .m1 .m1-lista .work-caption .t-nome:has(+ .work-frase){margin-top:calc(8 * var(--px))}
 }
 
-/* ===== 24 · Modelo 1 no case (20 e 21/11; no site desde 22/11) =====
-   O case da Instrument (/work/pagerduty): o título no centro → a visão na largura toda, em n5 (lá, 28/32), 136u abaixo do
-   título (lá, a distância do título à primeira linha) → o CTA no centro, 32u abaixo (lá, Get in Touch, 32) → a peça de
-   borda a borda, 48u abaixo (lá, 1440 × 962, a 48) → a galeria, 144u abaixo (o ritmo de lá entre blocos) → o Papel nas
-   colunas 4 a 9 (Our Role: título 28, rótulos 48 abaixo, itens 24 abaixo, 8 entre eles) → Próximo projeto, 168u abaixo
-   (165), com os cards 104u abaixo do rótulo (104). Textos novos de cada case (desafio, ideia, resultado) entram no molde do
-   Papel: o título em n5 nas colunas 4 a 9 e o texto embaixo, 144u entre os blocos.
-   Desde 25/11, o topo e o miolo dos projetos são os da 7B com 7E (seção 25), que se apoia nas regras daqui (a visão, o
-   CTA, a peça, o Papel e o Próximo projeto). A galeria (.m1-galeria e .m1-colagem) e a 5D (.ideia-primeiro) saíram das
-   páginas e ficam aqui pelos estudos guardados no disco, que carregam este arquivo.
-   Desde 28/11, os espaços entre os blocos vêm da régua (seção 1): o CTA no botão (32u), a peça perto (48u), o Papel e o
-   Próximo projeto na seção (144u; o Próximo projeto tinha 168u) e os cards perto do rótulo (48u; tinham 104u). */
+/* ===== 24 · Página de projeto: a visão, o CTA, a peça, o Papel e o Próximo projeto =====
+   As regras de base do case; a seção 25 monta o topo e o miolo sobre elas. Os espaços entre os blocos vêm da régua
+   (seção 1): o CTA no botão (32u), a peça perto (48u), o Papel e o Próximo projeto na seção (144u) e os cards perto do
+   rótulo (48u). */
 .m1-cabeca .t-display{font-size:calc(var(--n1) + var(--titulo-incremento))}
 .m1-intro{margin:calc(136 * var(--u)) var(--margem) 0}
 .m1-intro p{font-size:var(--n5);line-height:1.15;letter-spacing:-.01em;text-wrap:pretty}
@@ -933,100 +512,73 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .m1-heroi{margin:var(--r-perto) 0 0}
 .m1-heroi .case-peca-midia,.m1-heroi .painel{border-radius:0}
 .m1-heroi .capa-textual .t-nome{font-size:var(--n1)}
-/* A galeria do fim de lá: a imagem larga nas margens (1344 × 688, quase 2:1; aqui, o painel largo) e a colagem (a grande
-   nas colunas 1 a 7; a menor nas colunas 8 a 12, 208u mais baixa; aqui, os dois painéis em 4:5) */
-.m1-galeria{margin-top:calc(144 * var(--u))}
-.m1-colagem{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-top:calc(144 * var(--u))}
-.m1-colagem>:first-child{grid-column:1 / span 7}
-.m1-colagem>:last-child{grid-column:8 / -1;margin-top:calc(208 * var(--u))}
+
 .m1-papel{margin:var(--r-secao) var(--margem) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao)}
 .m1-papel>*{grid-column:4 / span 6}
-.m1-papel>h2{font-size:var(--n5);line-height:calc(32 / 25);letter-spacing:-.01em}
-.m1-papel .ficha{margin-top:var(--r-perto)}
-.m1-papel .ficha h3{color:var(--ink)}   /* lá, os rótulos ficam na tinta (em caixa alta); aqui, na tinta, sem caixa alta */
+.m1-papel .ficha{margin-top:var(--r-perto)}   /* do rótulo numerado do Papel (seção 28) à ficha, o perto */
+.m1-papel .ficha h3{color:var(--muted);text-transform:uppercase;letter-spacing:.11em}   /* Disciplina e Formato na voz do rótulo (t-rotulo), em cinza, como na proposta 06 de 11/11 e no site até 21/11 */
 .m1-papel .ficha ul{margin-top:calc(24 * var(--u))}
 .m1-proximo{margin:var(--r-secao) var(--margem) 0}
-.m1-proximo>.calma-rotulo{margin-bottom:var(--r-perto)}
-/* 5D, a ideia primeiro (21/11: "mais próximo do 5d", "pro d"): o topo dos cases na lógica da legenda da home (6D). A ideia
-   vira o título (n1, na tinta, com as palavras subindo) e o nome desce, menor e em cinza (n6, 24u abaixo; 16 px no
-   celular). O HTML segue a ordem de sempre (o h1 é o nome): o leitor de tela e o título da aba começam pelo projeto.
-   Nos estudos cuja arte já é a frase (Sistemas visuais, Direção de arte e Comunicação), o nome segue como título. */
-.ideia-primeiro{display:flex;flex-direction:column}
-.ideia-primeiro .case-ideia{order:-1;margin-top:0;color:var(--ink)}
-.ideia-primeiro .case-nome{margin-top:calc(24 * var(--u));font-size:var(--n6);color:var(--muted)}
-/* O Próximo projeto é a lista da home sem o projeto aberto: desde 07/12, os pares iguais da seção 23, duas fileiras de
-   6 + 6, em 16:9, com a legenda da 6D. Os quatro seguem a ordem da home (a Automação e os Sistemas visuais em cima, a
-   Direção de arte e a Comunicação embaixo), cada um na mesma vaga nas 5 páginas, e o XPe fica na vaga do projeto aberto:
-   de uma página para a outra, os cards não trocam de lugar. A lista começa no espaço perto da régua, abaixo do rótulo (na
-   home, o topo da régua vem da abertura). De 25/11 a 06/12, as fileiras de 7 + 5 da home, com o desnível e o degrau
-   (25/11: "refaz essa última parte", "algo bem mais sólido, de acordo com as estruturas"; no Git, em cc79710); até 24/11,
-   os cards do M3, em 2:1, 6 + 6 (em 3a18bb8). */
+.m1-proximo>.parte{margin-bottom:var(--r-perto)}
+
+/* O Próximo projeto é a lista da home sem o projeto aberto (seção 23): os pares de 6 + 6, em 16:9, com a ideia
+   primeiro na legenda. Os outros projetos seguem a ordem da home, cada um na mesma vaga em todas as páginas, e o XPe
+   fica na vaga do projeto aberto: de uma página para a outra, os cards não trocam de lugar. As fileiras ficam dentro
+   da .m1-lista, de onde vêm as regras da lista; ela começa perto do rótulo (na home, o topo da régua vem da abertura). */
 .m1-proximo .m1-lista{margin-top:0}
-/* Celular (pagerduty a 390): a visão em n3; o CTA à esquerda; a peça de borda a borda; Our Role em n3, as duas listas
-   uma embaixo da outra; o rótulo de Related e os cards (lá, 152 e 104 px). Desde 28/11, os espaços são os da régua no
-   celular: 32 px até o CTA, 48 até a peça, 72 até o Papel e o Próximo projeto e 48 do rótulo aos cards */
+/* Celular: a visão em n3; o CTA à esquerda; a peça de borda a borda; o Papel em n3, as duas listas uma embaixo da
+   outra. Os espaços são os da régua no celular: 32 px até o CTA, 48 até a peça, 72 até o Papel e o Próximo projeto e
+   48 do rótulo aos cards */
 @media(max-width:767px){
   .m1-intro{margin-top:calc(72 * var(--px))}
   .m1-intro p{font-size:var(--n3);line-height:1.15}
   .m1-cta{text-align:left}
   .m1-heroi .capa-textual .t-nome{font-size:var(--n2)}
-  .m1-galeria{margin-top:calc(96 * var(--px))}
-  .m1-colagem{grid-template-columns:minmax(0,1fr);row-gap:calc(48 * var(--px));margin-top:calc(48 * var(--px))}
-  .m1-colagem>:first-child,.m1-colagem>:last-child{grid-column:1 / -1;margin-top:0}
   .m1-papel>*{grid-column:1 / -1}
-  .m1-papel>h2{font-size:var(--n3);line-height:1.15}
   .m1-papel .ficha ul{margin-top:calc(24 * var(--px))}
-  .ideia-primeiro .case-nome{margin-top:calc(16 * var(--px))}
 }
 
-/* ===== 25 · A 7B com 7E nos projetos (a escolha do Jean no estudo novas-tecnicas, de 22 a 25/11; no site desde 25/11) =====
-   "Tem como aplicar isso? Do jeito que tá? Dentro do portfólio. Mas aplicar real mesmo." (Jean, 25/11). O topo da 7B (o
-   título construído) com o miolo da 7E (a peça larga com o Papel ao lado e os cartazes desencontrados), nos cinco
-   projetos, sobre o Modelo 1 (seção 24), como no estudo. O estudo fica no Git; de onde vem cada parte, em decisoes.md.
-   · O título (7B): duas linhas desencontradas, a primeira na margem esquerda e a segunda terminando na direita, em n0
-     (seção 1: 156u, o corpo dos títulos dos cases da Instrument, 184 px a 1440, levado ao passo seguinte da escala, 108 ×
-     1,44; no celular, o n1). Entrelinha de 1,12, a dos títulos grandes.
-   · A faixa embaixo do título (7B), 24u abaixo dele: o apoio (nos cases reais, o nome) nas colunas 1 a 3, em n4 e em
-     cinza; a visão nas colunas 7 a 11, em n5, com Vamos conversar 32u abaixo.
-   · A capa de borda a borda, 48u abaixo (seção 24).
-   · O miolo (7E), 144u abaixo: a peça larga em 2:1 nas colunas 1 a 8, com o Papel no vazio ao lado, nas colunas 9 a 12,
-     48u abaixo do topo dela (40u até 28/11); depois, 96u abaixo (o bloco, a B do estudo transicoes-cadencia, 08/12; até ali,
-     144u), os cartazes desencontrados, o 01 nas colunas 2 a 7 e o 02 nas colunas
-     8 a 11, alinhados pela base, em 4:5, inteiros, sem o degrau (desde 08/12). Os 96u contam da peça larga: no tablet,
-     onde a ficha fica numa coluna e o Papel passa da base dela, ele desce no vazio acima do cartaz menor (desde 08/12;
-     até ali, os cartazes contavam do Papel e ficavam de 100 a 131 px abaixo da peça larga). Nos cases reais, que não têm
-     galeria, o Papel fica no mesmo lugar, 144u abaixo da capa.
-   · A variação ("vai variando", "dentro do escopo"): o topo é o da 7B em todos; só o miolo varia, entre a 7E (A) e o
-     espelho dela (B, body.e-b), e cada projeto escolhe pela luz, como na 7E, em que o cartaz claro é o maior. A: Direção
-     de arte (a peça clara é o cartaz 01) e Automação (o Papel à direita). B: Sistemas visuais e Comunicação (a peça clara
-     é a segunda): o Papel à esquerda, a peça larga nas colunas 5 a 12, o cartaz 01 nas colunas 2 a 5 e o 02, o maior,
-     nas colunas 6 a 11; e o XPe (o Papel à esquerda). O título de uma linha só (Comunicação) fica na margem esquerda.
-   · Os espaços entre os blocos são os da régua (seção 1; 28/11): o título no topo (192u do cabeçalho, como a abertura da
-     home e o contato; tinha 144u), a faixa junto (24u), o CTA no botão (32u), a capa e o Papel perto (48u), o miolo na
-     seção (144u) e os cartazes no bloco (96u; no celular, 72 px, a seção, como antes).
-   Tablet: a faixa em 5 + 6 colunas e a ficha numa coluna. Celular: tudo numa coluna, com o título em n1. */
-/* O topo da 7B: o título construído e a faixa presa às colunas */
-.e-abertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;padding:var(--r-topo) var(--margem) 0}
+/* ===== 25 · Página de projeto: o topo e o miolo =====
+   · O título: duas linhas desencontradas, a primeira na margem esquerda e a segunda terminando na direita, em n0 (no
+     celular, o n1), com a entrelinha dos títulos grandes. O título de uma linha só fica na margem esquerda.
+   · A faixa embaixo do título, junto (24u): o apoio nas colunas 1 a 3, em n4 e em cinza; a visão nas colunas 7 a 11,
+     em n5, com Vamos conversar no botão (32u) abaixo.
+   · A capa de borda a borda, perto (48u) abaixo (seção 24).
+   · O miolo, na seção (144u) abaixo: a peça larga em 2:1 nas colunas 1 a 8, com o Papel no vazio ao lado, nas colunas
+     9 a 12, perto (48u) abaixo do topo dela; depois, no bloco (96u) abaixo da peça larga, os cartazes desencontrados,
+     o 01 nas colunas 2 a 7 e o 02 nas colunas 8 a 11, alinhados pela base, em 4:5, inteiros. Nos cases sem galeria,
+     o Papel fica no mesmo lugar.
+   · A variação: o miolo fica assim (A) ou no espelho (B, body.e-b), conforme a peça clara de cada projeto. B: o Papel
+     à esquerda, a peça larga nas colunas 5 a 12, o cartaz 01 nas colunas 2 a 5 e o 02, o maior, nas colunas 6 a 11.
+   · Desde 13/12, o sumário embaixo do apoio, perto (48u), nas colunas dele, e as partes numeradas: o rótulo de cada
+     parte, sem fio e sem barra, em cima do miolo (01 Painéis) e do Papel (seção 28).
+   Tablet: a faixa em 5 + 6 colunas e a ficha numa coluna; o Papel desce no vazio acima do cartaz menor. Celular: tudo
+   numa coluna, com o título em n1 e os cartazes na seção (72 px) abaixo. */
+/* O topo: o título construído e a faixa presa às colunas. A visão ocupa as duas fileiras da faixa (a do apoio e a do
+   sumário): o sumário começa perto do apoio, e não embaixo da visão. A última fileira é flexível para a visão crescer
+   nela, e não na do apoio. */
+.e-abertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:var(--vao);align-items:start;padding:var(--r-topo) var(--margem) 0}
 .e-abertura>.e-titulo{grid-column:1 / -1;grid-row:1;margin:0;font-size:calc(var(--n0) + var(--titulo-incremento));letter-spacing:-.04em;line-height:var(--entrelinha-titulo);color:var(--ink)}
 .e-linha{display:block}
 .e-linha+.e-linha{text-align:right}
 .e-abertura>.e-apoio{grid-column:1 / span 3;grid-row:2;margin:var(--r-junto) 0 0;font-size:var(--n4);line-height:1.15;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
-.e-abertura>.e-visao{grid-column:7 / span 5;grid-row:2;margin:var(--r-junto) 0 0}
+.e-abertura>.e-visao{grid-column:7 / span 5;grid-row:2 / span 2;margin:var(--r-junto) 0 0}
 .e-visao>p{color:var(--ink)}
 .e-visao .m1-cta{text-align:left}
-/* O miolo da 7E: a peça larga com o Papel ao lado, depois os cartazes desencontrados */
+/* O miolo: o rótulo 02 / Painéis em cima, de margem a margem (seção 28); a peça larga com o Papel ao lado, depois os
+   cartazes desencontrados */
 .e-miolo{margin-top:var(--r-secao);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start}
-.e-serie{grid-column:1 / span 8;grid-row:1}
-.e-miolo>.e-papel{grid-column:9 / -1;grid-row:1;display:block;margin:var(--r-perto) 0 0}
-/* A partir de 768, o Papel nas duas fileiras: os cartazes contam da peça larga, e o Papel mais alto (no tablet) desce no
-   vazio acima do cartaz menor (08/12) */
-@media(min-width:768px){.e-miolo>.e-papel{grid-row:1 / span 2;position:relative;z-index:1}}
-.e-colagem{grid-column:1 / -1;grid-row:2;margin-top:var(--r-bloco);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:end}
+.e-miolo>.parte{grid-column:1 / -1;grid-row:1;margin-bottom:var(--r-perto)}
+.e-serie{grid-column:1 / span 8;grid-row:2}
+.e-miolo>.e-papel{grid-column:9 / -1;grid-row:2;display:block;margin:var(--r-perto) 0 0}
+/* A partir de 768, o Papel nas duas fileiras: os cartazes contam da peça larga, e o Papel mais alto (no tablet) desce no vazio acima do cartaz menor */
+@media(min-width:768px){.e-miolo>.e-papel{grid-row:2 / span 2;position:relative;z-index:1}}
+.e-colagem{grid-column:1 / -1;grid-row:3;margin-top:var(--r-bloco);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:end}
 .e-colagem>:first-child{grid-column:2 / span 6}
 .e-colagem>:last-child{grid-column:8 / span 4}
 /* Nos cases reais (sem galeria), o Papel no mesmo lugar, 144u abaixo da capa */
 .e-papel>*{grid-column:9 / -1}
-/* A variação B: o espelho do miolo da 7E, quando a peça clara é a segunda (body.e-b) */
+/* A variação B: o espelho do miolo, quando a peça clara é a segunda (body.e-b) */
 @media(min-width:768px){
   .e-b .e-serie{grid-column:5 / -1}
   .e-b .e-miolo>.e-papel{grid-column:1 / span 4}
@@ -1042,39 +594,31 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 }
 /* Celular: uma coluna, na ordem do código */
 @media(max-width:767px){
-  .e-abertura{grid-template-columns:minmax(0,1fr)}
+  .e-abertura{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .e-abertura>.e-titulo{font-size:calc(var(--n1) + var(--titulo-incremento))}
   .e-abertura>.e-apoio{grid-column:1;grid-row:2}
-  .e-abertura>.e-visao{grid-column:1;grid-row:3;margin-top:var(--r-bloco)}   /* no celular, a visão desce para baixo do apoio: um bloco à parte */
+  .e-abertura>.e-visao{grid-column:1;grid-row:4;margin-top:var(--r-bloco)}   /* no celular, a visão desce para baixo do apoio e do sumário: um bloco à parte */
   .e-miolo{grid-template-columns:minmax(0,1fr)}
-  .e-serie{grid-column:1;grid-row:1}
-  .e-miolo>.e-papel{grid-column:1;grid-row:2}
-  .e-colagem{grid-column:1;grid-row:3;margin-top:var(--r-secao);grid-template-columns:minmax(0,1fr);row-gap:var(--r-bloco)}
+  .e-miolo>.parte{grid-column:1;grid-row:1}
+  .e-serie{grid-column:1;grid-row:2}
+  .e-miolo>.e-papel{grid-column:1;grid-row:3}
+  .e-colagem{grid-column:1;grid-row:4;margin-top:var(--r-secao);grid-template-columns:minmax(0,1fr);row-gap:var(--r-bloco)}
   .e-colagem>:first-child,.e-colagem>:last-child{grid-column:1}
   .e-papel>*{grid-column:1 / -1}
 }
 
-/* ===== 26 · O fim das páginas (a versão A do estudo chamada, de 25/11; no site desde 28/11) =====
-   Feita a pedido do Jean ("tá bem ruim", "teria que pensar outra forma de montar isso"), medida no fim da página da
-   Instrument (services/marketing, a 1440 e a 390) e montada com os textos, a escala e os componentes do site. Vista a
-   versão B (o fim inteiro no preto), o Jean pediu a A: "aquele negócio lá que a gente tava montando tava bom", "eu
-   quero menor, não quero maior" (28/11). As regras vieram do estudo e ficam no fim do arquivo, como lá; no mesmo dia,
-   na padronização ("preciso de certa padronagem"), os espaços passaram à régua e a frase, à voz dos títulos. O rodapé usa também a seção 10 (o fundo invertido) e as colunas da seção 14 (.rodape-col). O convite V3
-   e o rodapé de 19/11 (seção 14) ficam sem uso nas páginas; seguem aqui porque os estudos no disco usam este arquivo.
-   O estudo fica no Git; de onde vem cada parte, em decisoes.md. */
-/* A frase final, na margem, numa linha (até 36ch), na voz dos títulos desde 28/11 (a classe t-titulo-2 no HTML: o n3 na
-   Inter Tight, com "juntos?" na Newsreader itálica, como a ênfase da frase da home, seção 23; até 28/11, toda na
-   Newsreader, como no estudo). Os espaços são os da régua (seção 1): a seção acima, depois dos cards (tinha 128u), o
-   botão até o CTA (tinha 24u) e o bloco até o rodapé */
+/* ===== 26 · O fim das páginas: a frase final e o rodapé =====
+   O rodapé usa também o fundo invertido (seção 10) e as colunas de links (.rodape-col, seção 14). */
+/* A frase final, na margem, numa linha (até 36ch), na voz dos títulos (a classe t-titulo-2 no HTML: o n3 na Inter
+   Tight, com "juntos?" na Newsreader itálica, como a ênfase da frase da home). Os espaços são os da régua: a seção
+   acima, o botão até o CTA e o bloco até o rodapé */
 .fim{margin-top:var(--r-secao);padding-bottom:var(--r-bloco)}
 .fim-frase{max-width:36ch;color:var(--ink)}
 .fim-cta{margin-top:var(--r-botao)}
 
 /* O rodapé: o respiro perto da régua (48u); a assinatura à esquerda (colunas 1 a 6) e, embaixo dela, perto (48u), os
-   links, em vagas de duas colunas a partir da margem (a coluna Contato na primeira, colunas 1 e 2), como no celular:
-   desde 07/12, a pedido do Jean ("jogar isso pro lado esquerdo", "coloca embaixo da assinatura", "dentro dos padrões");
-   até 07/12, os links na metade da direita, em três vagas (antes, 1c9b5fe). E-mail e LinkedIn com os ícones dos canais
-   do contato (email e linkedin do ICONES.md: 16 px antes do texto, 12 px de vão, traço 1,25), no lugar da ↗. Perto (48u)
+   links, em vagas de duas colunas a partir da margem (a coluna Contato na primeira, colunas 1 e 2), como no celular.
+   E-mail e LinkedIn com os ícones dos canais do contato (16 px antes do texto, 12 px de vão, traço 1,25). Perto (48u)
    abaixo dos links, o fio e o ano, com o junto da régua (24u) acima e abaixo */
 .fim-rodape{padding-top:var(--r-perto)}
 .fim-topo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);row-gap:var(--r-perto);align-items:start;padding-bottom:var(--r-perto)}
@@ -1085,21 +629,19 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .fim-base{border-top:calc(1 * var(--px)) solid var(--inverse-line);padding-block:var(--r-junto);font-size:var(--n7);color:var(--inverse-link)}
 
 @media(max-width:767px){
-  .fim-frase{font-size:var(--n2)}   /* no celular, um passo acima, como no estudo (a Instrument a 390) */
+  .fim-frase{font-size:var(--n2)}   /* no celular, um passo acima */
   .fim-topo{grid-template-columns:minmax(0,1fr);row-gap:var(--r-perto)}
   .fim-assinatura{grid-column:auto;font-size:var(--n4);line-height:1.25}
   .fim-links{grid-column:auto;grid-template-columns:minmax(0,1fr)}
   .fim-links .rodape-col h2{margin-bottom:calc(8 * var(--px))}
 }
-/* 27 · Itaú Personnalité: peças inteiras, com a grade e a régua existentes. Uma medida só para todas as peças (12/12, a
-   escolha do Jean: o tamanho real, lado a lado, "igualmente, em constância"): duas por fileira (6 + 6), cada uma até 680 px,
-   a largura real do PNG (o e-mail tem 600 px), nunca maior; a 1440, 628 px (92%), e de ~1560 px para cima, 680 (100%).
-   Todas pelo topo e no início da coluna, na linha dos títulos e dos textos (13/12; até ali, centradas, a 1920 ficavam 80 px
-   fora dela). Desde 13/12, nas regras dos outros cases ("os pontos de incongruência"): a capa em 3:2, de borda a
-   borda, como a .painel-heroi e a .case-peca-midia, com a logo na medida do card (44% e 80%, em contain); os três grupos
-   com título e texto na faixa da 7B (título nas colunas 1 a 5, texto nas 7 a 11, as da visão; no tablet, 7 a 12); e o
-   Papel no vazio ao lado do primeiro anúncio, com a largura dos outros cases (4 colunas, a ficha em 2 + 2), a partir da
-   coluna 7, a linha do texto e das peças da direita, perto (48u) abaixo do topo dele; no tablet, 7 a 12. */
+/* ===== 27 · Itaú Personnalité: as peças inteiras, na grade e na régua =====
+   Uma medida só para todas as peças: duas por fileira (6 + 6), cada uma até 680 px, a largura real do PNG, nunca maior
+   (a 1440, 628 px). Todas pelo topo e no início da coluna, na linha dos títulos e dos textos. A capa em 3:2, de borda a
+   borda, como nos outros cases, com a logo na medida do card (44% e 80%, em contain); os três grupos com o título nas
+   colunas 1 a 5 e o texto nas 7 a 11, as da visão (no tablet, 7 a 12); e o Papel no vazio ao lado do primeiro anúncio,
+   com a largura dos outros cases (4 colunas, a ficha em 2 + 2), a partir da coluna 7, perto (48u) abaixo do topo dele
+   (no tablet, 7 a 12). */
 .itau-capa{display:flex;align-items:center;justify-content:center;background:var(--soft)}
 .itau-capa>img{width:44%;height:80%;object-fit:contain}
 .m1-heroi>.itau-capa{aspect-ratio:1.5}
@@ -1109,7 +651,6 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
 .itau-peca>a{display:block}
 .itau-peca img{display:block;width:100%;height:auto;border-radius:var(--raio)}
 .itau-peca figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--r-junto);margin-top:var(--r-junto);font-size:var(--n7);line-height:1.5;color:var(--muted)}
-.itau-peca figcaption a{text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .itau-contexto .itau-nota{margin-top:var(--r-perto);font-size:var(--n6);line-height:1.5;color:var(--muted)}
 .itau-secao{margin-top:var(--r-secao)}
 .itau-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-bottom:var(--r-perto)}
@@ -1121,4 +662,150 @@ a.card-moldura:hover .vitrine-pilha{rotate:-2deg;translate:0 -2cqw}
  .itau-galeria>.itau-contexto{grid-column:1 / -1;margin:0}
  .itau-intro{grid-template-columns:minmax(0,1fr);row-gap:var(--r-junto)}
  .itau-intro h2,.itau-intro>p{grid-column:1}
+}
+
+/* ===== 28 · O sumário e as partes numeradas (nos cases, desde 13/12) =====
+   A pedido do Jean ("como se fosse um sumário"; "dessa forma conseguimos estilizar melhor esses elementos"), com a régua
+   e as medidas que o site já tem. De onde vem cada parte:
+   · o rótulo de cada parte, "01 Painéis": a proposta 06 (Sequência vertical, 11/11) e o site até 21/11 (.secao-rotulo,
+     f371645): o rótulo no t-rotulo (n7, caixa alta, +11%), em cinza. Sem fio e sem a barra entre o número e o nome:
+     saíram no mesmo dia, a pedido do Jean ("tire todas as barrinhas"); quem separa as partes é o espaço da régua. Do rótulo ao conteúdo, o perto
+     (48u), o papel da régua para "do rótulo ao conteúdo" (na proposta, 24 px; a régua da identidade vence). A visão fica
+     sem rótulo ("o uso disso fica feio", Jean, 13/12).
+   · o sumário: desde 14/12, a lista da coluna do case da Koto (R1, escolhida pelo Jean entre as duas referências do
+     quadro; a tabela de origem está na seção 29): embaixo do apoio, perto (48u), nas colunas dele; só os nomes, como lá
+     ("quero somente os nomes", Jean, 14/12; o número fica no rótulo da parte), em n6 com 20u de linha e 16u entre eles (um a cada 36u, como lá), em cinza; na tinta no hover, no
+     foco e na parte em leitura (seção 29), em 0,3 s, com o ponto da Koto (seção 29) nas três listas (os links dos canais do contato). Até 13/12, parado, um a cada 33,5u,
+     e no celular numa linha que quebrava; agora a mesma lista em todas as larguras, como na Koto.
+   · o Próximo projeto: o rótulo, sem número, como fecha a proposta 06. */
+.parte{color:var(--muted)}
+.itau-secao>.parte{margin-bottom:var(--r-perto)}
+.sumario{grid-column:1 / span 3;grid-row:3;margin-top:var(--r-perto)}
+.sumario ul{display:grid;row-gap:calc(16 * var(--u))}
+.sumario a{display:block;position:relative;font-size:var(--n6);line-height:calc(20 / 17);color:var(--muted);font-feature-settings:"liga","kern","tnum";transition:color .3s}
+.sumario a:is(:hover,:focus-visible),.sumario a[aria-current]{color:var(--ink)}
+@media(min-width:768px) and (max-width:1023px){.sumario{grid-column:1 / span 5}}
+@media(max-width:767px){.sumario{grid-column:1;grid-row:3}}
+
+/* ===== 29 · A coluna do case, que flutua (desde 14/12) =====
+   "Tá muito errado isso, oriente-se pelas referências" (Jean, 14/12): das duas referências do sumário no quadro
+   (referencias/index.html › Case), o Jean escolheu a Koto (R1, estudos/mini-aceman/menu-koto.html, no Git). Cada parte vem
+   dela, medida ao vivo em 14/12 (koto.com/projects/instagram, a 1440 × 900 e a 390 × 844); muda só o que as regras do
+   site pedem (as duas famílias, a escala, as cores, sem fios, a grade de 12).
+   | Parte              | Koto                                                   | No site                                          |
+   |--------------------|--------------------------------------------------------|--------------------------------------------------|
+   | coluna             | presa, 296 de conteúdo; o conteúdo ao lado             | colunas 1–3, presa a 48u do cabeçalho; o        |
+   |                    |                                                        |   conteúdo nas 4–12, numa grade de 9             |
+   | nome               | 24/28,8, a tinta                                       | o nome do card da home, n5, linha 1,2, a tinta   |
+   | frase              | a da lista de trabalhos, 24/28,8, em cinza             | a ideia do card da home, n5, em cinza            |
+   | meta               | 17 abaixo; mono 11, caixa alta, cinza; os itens        | 16u abaixo; o rótulo (t-rotulo), cinza; as tags  |
+   |                    |   separados por um ponto redondo de 2, a 4 de cada lado|   do card, com o ponto de 2u, a 4u              |
+   | índice             | 43 abaixo; 16/20, um a cada 36                         | perto (48u); a lista da seção 28                 |
+   | itens              | só os nomes                                            | só os nomes (o número fica no rótulo da parte)   |
+   | parte em leitura   | a tinta; o ponto de 3, a 11 do nome, cresce de 0 a 1   | igual (3u, a 11u; com reduced-motion, sem        |
+   |                    |   em 0,333 s, cubic-bezier(.38,.02,.41,.98)            |   crescer); a do bloco na linha de 40% (main.js) |
+   | hover              | o ponto cresce também, em cinza; a cor troca na hora   | o ponto em cinza; a cor em 0,3 s (os links)      |
+   | onde               | a coluna e a lista da barra, o mesmo componente        | as três listas: a cabeça, a coluna e a barra     |
+   |                    |                                                        |   ("aplicar isso nos d+", Jean, 14/12)           |
+   | conteúdo           | metades: o título à esquerda, o texto e a segunda      | na grade: o título nas 4 primeiras colunas, o    |
+   |                    |   imagem começam no meio                               |   texto a partir da 5ª, como a segunda peça      |
+   | celular            | sem coluna; o índice numa barra que sobe do pé da tela | abaixo de 1024: a barra, no cinza do site, com o |
+   |                    |   depois da abertura: 320 × 46, a 16 do pé, canto 4;   |   canto dos cards; o nome no rótulo; a parte em  |
+   |                    |   o nome e um botão (220 × 38) com a parte em leitura  |   leitura num botão no papel (até 220), que abre |
+   |                    |                                                        |   a lista; o nome inteiro, sem reticências       |
+   Ficam de fora: o fio sobre as seções (sem fios, 13/12), a fonte mono (duas famílias), o ano (sem dado confirmado) e o
+   pé da coluna da Koto ("Going viral" e "Thanks"), que os cases não têm. A cabeça e a capa ficam como estavam ("manter a
+   capa atual"): a coluna começa depois da capa (na Koto, desde o topo). O Próximo projeto e o fim ficam fora, na grade de
+   12. O comportamento (a parte em leitura e a barra) está em main.js. */
+.case-coluna,.case-barra{display:none}
+.case-nome,.case-frase{font-size:var(--n5);line-height:1.2;letter-spacing:-.02em}
+.case-nome{color:var(--ink)}
+.case-frase{color:var(--muted)}
+.case-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:calc(4 * var(--u));margin-top:calc(16 * var(--u));color:var(--muted)}
+.case-meta i{width:max(2px,calc(2 * var(--u)));height:max(2px,calc(2 * var(--u)));border-radius:50%;background:var(--muted)}
+.case-indice{margin-top:var(--r-perto)}
+.sumario a::before{content:"";position:absolute;left:calc(-11 * var(--u) - max(3px,calc(3 * var(--u))));top:calc(50% - max(1.5px,calc(1.5 * var(--u))));width:max(3px,calc(3 * var(--u)));height:max(3px,calc(3 * var(--u)));border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .333s cubic-bezier(.38,.02,.41,.98)}
+.sumario a:is(:hover,:focus-visible)::before{transform:scale(1);background:var(--muted)}   /* como lá: no hover, o ponto em cinza; na parte em leitura, na tinta */
+.sumario a[aria-current]::before{transform:scale(1);background:var(--ink)}
+.case-conteudo>.m1-papel{margin-inline:0}
+@media(prefers-reduced-motion:reduce){.sumario a::before,.case-barra{transition:none!important}}
+/* A partir de 1024: a coluna presa e o conteúdo nas colunas 4–12. Cada bloco guarda a composição que tinha nas 12
+   colunas, passada às 9: o título nas 4 primeiras e o texto a partir da 5ª (as metades da Koto, na grade); as peças em
+   par lado a lado, a segunda onde começa o texto; a peça larga com 6; o Papel com 3, a ficha numa coluna, na borda do
+   lado em que estava; nos cartazes desencontrados, 5 + 4 (4 + 5 no espelho). */
+@media(min-width:1024px){
+  .case-corpo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:start;margin-top:var(--r-secao)}
+  .case-coluna{display:block;grid-column:1 / span 3;grid-row:1;position:sticky;top:calc(var(--topo) + var(--r-perto))}
+  .case-conteudo{grid-column:4 / -1;grid-row:1;min-width:0}
+  .case-conteudo>:first-child{margin-top:0}
+  .case-conteudo :is(.itau-intro,.itau-galeria,.e-miolo,.e-colagem,.m1-papel){grid-template-columns:repeat(9,minmax(0,1fr))}
+  .case-conteudo .itau-intro h2{grid-column:1 / span 4}
+  .case-conteudo .itau-intro>p{grid-column:5 / span 5}
+  .case-conteudo .itau-peca{grid-column:span 4}
+  .case-conteudo .itau-galeria>.itau-contexto,.case-conteudo .e-miolo>.e-papel,.case-conteudo .e-papel>*{grid-column:7 / -1}
+  .case-conteudo .e-serie{grid-column:1 / span 6}
+  .case-conteudo .e-colagem>:first-child{grid-column:1 / span 5}
+  .case-conteudo .e-colagem>:last-child{grid-column:6 / span 4}
+  .e-b .case-conteudo .e-serie{grid-column:4 / -1}
+  .e-b .case-conteudo .e-miolo>.e-papel,.e-b .case-conteudo .e-papel>*{grid-column:1 / span 3}
+  .e-b .case-conteudo .e-colagem>:first-child{grid-column:1 / span 4}
+  .e-b .case-conteudo .e-colagem>:last-child{grid-column:5 / span 5}
+  .case-conteudo :is(.e-papel,.itau-contexto) .ficha{grid-template-columns:minmax(0,1fr);row-gap:calc(48 * var(--u))}
+}
+/* Abaixo de 1024: a barra que sobe do pé da tela depois da abertura (depois do main). As medidas da Koto na unidade do
+   site: a caixa de 320 × 46 a 16 do pé, 4 de recuo (16 à esquerda), o botão de 220 × 38. */
+@media(max-width:1023px){
+  .case-barra{display:block;position:fixed;left:0;right:0;bottom:calc(16 * var(--px));z-index:900;width:min(calc(320 * var(--px)),calc(100% - 2 * var(--margem)));margin:0 auto;background:var(--soft);border-radius:var(--raio);padding:calc(4 * var(--px)) calc(4 * var(--px)) calc(4 * var(--px)) calc(16 * var(--px));transform:translateY(calc(100% + 16 * var(--px)));transition:transform .333s cubic-bezier(.38,.02,.41,.98)}
+  .case-barra.visivel{transform:none}
+  .case-barra-linha{display:flex;align-items:center;justify-content:space-between;gap:calc(12 * var(--px));min-height:calc(38 * var(--px))}
+  .case-barra-nome{flex:1 1 0;color:var(--muted)}   /* inteiro, sem reticências: os nomes daqui são mais longos que o da Koto; quebra entre palavras */
+  .case-barra-botao{flex:0 1 auto;min-width:0;width:min(calc(220 * var(--px)),62%);min-height:calc(38 * var(--px));display:flex;align-items:center;padding:calc(6 * var(--px)) calc(12 * var(--px));border:0;border-radius:var(--raio);background:var(--paper);color:var(--ink);font:inherit;font-size:var(--n7);line-height:1.5;text-align:left;cursor:pointer}
+  .case-barra .sumario{margin:0;padding:calc(12 * var(--px)) calc(12 * var(--px)) calc(16 * var(--px)) 0}
+  .case-barra .sumario[hidden]{display:none}
+  .case-barra .sumario ul{row-gap:calc(12 * var(--px))}
+  .case-barra~.rodape{padding-bottom:calc(80 * var(--px))}   /* 46 da barra + 16 do pé + 16: o rodapé não fica embaixo dela */
+}
+
+/* ===== 30 · MINI Aceman: a capa com as duas aberturas e as peças inteiras (desde 14/12) =====
+   O case do estudo estudos/mini-aceman (no Git), levado ao site fora da home ("só o case, fora da home", Jean, 14/12): o
+   molde do Itaú (seção 27) e a coluna (seção 29), com o que as peças dele pedem. As medidas vêm dos PNG, na largura real:
+   · a capa em 3:2, de borda a borda, no suave, como a do Itaú: as aberturas da landing page (1440 × 620 e 390 × 701) na
+     mesma altura, juntas em 89,57% da largura, com o vão da grade: 72,26% e 17,31%;
+   · os e-mails (640 e 390) nunca maiores que o original; com a coluna, 5 + 4 colunas; no tablet, 7 + 5;
+   · a landing page: as duas telas inteiras, na mesma altura (1440 × 2957 e 390 × 3349: 4,1818 para 1), a do desktop
+     nunca maior que os 1440 dela (o máximo: 1440 × 5,1818 / 4,1818 = 1784, mais o vão); abaixo de 1024, uma embaixo
+     da outra, a do celular nos 390 dela;
+   · os ícones com 6 colunas e o Papel ao lado, nas 3 da borda (seção 29), com a nota, como no Itaú;
+   · o card do Próximo projeto: as duas aberturas no suave, na mesma altura, juntas em 80% da largura (a moldura de 80%
+     da logo do Itaú): 64,54% e 15,46%, com o vão; no celular (1:1), o desktop em cima, à esquerda (76%), e o celular
+     embaixo, à direita (24%), a 8% das bordas, sem se tocarem. Peça inteira: parado, o zoom de 1,08 (seção 22) corta 4%
+     de cada lado, e as telas ainda ficam a uns 5% da borda do recorte. */
+.mini-capa{display:flex;align-items:center;justify-content:center;gap:var(--vao);aspect-ratio:1.5;background:var(--soft)}
+.mini-capa img,.mini-telas img{display:block;height:auto}
+.mini-capa img:first-child{width:72.26%}
+.mini-capa img:last-child{width:17.31%}
+.mini-telas img:first-child{width:64.54%}
+.mini-telas img:last-child{width:15.46%}
+.mini-crm .itau-peca:first-child{max-width:640px}
+.mini-crm .itau-peca:last-child{max-width:390px}
+.mini-dupla{display:grid;grid-template-columns:minmax(0,4.1818fr) minmax(0,1fr);gap:var(--vao);align-items:start;max-width:calc(1784px + var(--vao))}
+.mini-dupla .itau-peca{grid-column:auto;max-width:none}
+.mlista .work-media.mini-telas{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--vao);background:var(--soft)}
+@media(min-width:1024px){
+  .case-conteudo .mini-crm .itau-peca:first-child{grid-column:1 / span 5}
+  .case-conteudo .mini-crm .itau-peca:last-child{grid-column:6 / span 4}
+  .case-conteudo .mini-icones .itau-peca{grid-column:1 / span 6}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .mini-crm .itau-peca:first-child{grid-column:1 / span 7}
+  .mini-crm .itau-peca:last-child{grid-column:8 / -1}
+}
+@media(max-width:1023px){
+  .mini-dupla{grid-template-columns:minmax(0,1fr);gap:var(--r-bloco)}
+  .mini-dupla .itau-peca:last-child{width:min(100%,390px);justify-self:center}
+}
+@media(max-width:767px){
+  .mini-crm .itau-peca{justify-self:center}
+  .mini-telas img:first-child{position:absolute;width:76%;top:8%;left:8%}
+  .mini-telas img:last-child{position:absolute;width:24%;right:8%;bottom:8%}
 }
